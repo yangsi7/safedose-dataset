@@ -1,0 +1,749 @@
+{
+  "dataset": "SafeDose dose tiers",
+  "version": "1.0",
+  "published": "2026-08-16",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Dose tiers are taken from PsychonautWiki semantic data (https://psychonautwiki.org) and used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: published dose bands are reduced to a single value, rows are selected, and substance and route names are normalised. PsychonautWiki does not endorse SafeDose.",
+  "schema": {
+    "substance_key": "stable lowercase ASCII kebab slug for the substance",
+    "route": "route of administration, normalised",
+    "unit": "base unit of every band on the row: mg | g | µg",
+    "unit_qualifier": "present only where the source qualifies the unit (e.g. \"THC\")",
+    "tiers": "the five published tiers. null on a row where no band is published, with `tiers_absent_reason` giving the reason.",
+    "band_min": "the minimum of the published band",
+    "band_max": "the maximum of the published band; null means the band is open-topped (\"150 mg +\")",
+    "anchor": "the single value the published band is reduced to. Rule: anchor := band minimum. null where no band minimum is published (the value is an upper bound); the row's `anchor_note` then says so.",
+    "faces_read": "which published faces of the source were read: the template wikitext, the rendered article, and/or the GraphQL API. PsychonautWiki serves the same box through all three and they can disagree.",
+    "contested": "present only where two published faces disagree. Both are recorded; neither is reconciled."
+  },
+  "rows": [
+    {
+      "substance_key": "mdma",
+      "route": "oral",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/MDMA",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07"
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 20,
+          "band_max": 20,
+          "anchor": 20
+        },
+        "light": {
+          "band_min": 20,
+          "band_max": 80,
+          "anchor": 20
+        },
+        "common": {
+          "band_min": 80,
+          "band_max": 120,
+          "anchor": 80
+        },
+        "strong": {
+          "band_min": 120,
+          "band_max": 150,
+          "anchor": 120
+        },
+        "heavy": {
+          "band_min": 150,
+          "band_max": null,
+          "anchor": 150
+        }
+      }
+    },
+    {
+      "substance_key": "thc",
+      "route": "smoked",
+      "unit": "mg",
+      "unit_qualifier": "THC",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Cannabis",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07",
+        "face_note": "The GraphQL face publishes the same numbers but cannot express the unit qualifier (its schema has no field for it), so it returns a bare \"mg\". Recorded as a schema-shape divergence; no value is contradicted."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 0.4,
+          "band_max": 0.4,
+          "anchor": 0.4
+        },
+        "light": {
+          "band_min": 0.4,
+          "band_max": 2,
+          "anchor": 0.4
+        },
+        "common": {
+          "band_min": 2,
+          "band_max": 4,
+          "anchor": 2
+        },
+        "strong": {
+          "band_min": 4,
+          "band_max": 10,
+          "anchor": 4
+        },
+        "heavy": {
+          "band_min": 10,
+          "band_max": null,
+          "anchor": 10
+        }
+      }
+    },
+    {
+      "substance_key": "methamphetamine",
+      "route": "smoked",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Methamphetamine",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07",
+        "face_note": "The published threshold is an upper bound, \"< 5 mg\". The GraphQL face cannot express that shape and returns a scalar 5 mg; the recorded value is the published one and is not contradicted."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": null,
+          "band_max": 5,
+          "anchor": null,
+          "anchor_note": "No band minimum is published — the value is an upper bound (\"< 5 mg\"), so the anchor rule does not apply."
+        },
+        "light": {
+          "band_min": 5,
+          "band_max": 10,
+          "anchor": 5
+        },
+        "common": {
+          "band_min": 10,
+          "band_max": 20,
+          "anchor": 10
+        },
+        "strong": {
+          "band_min": 20,
+          "band_max": 60,
+          "anchor": 20
+        },
+        "heavy": {
+          "band_min": 60,
+          "band_max": null,
+          "anchor": 60
+        }
+      }
+    },
+    {
+      "substance_key": "methamphetamine",
+      "route": "insufflated",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Methamphetamine",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07",
+        "face_note": "The published threshold is an upper bound, \"< 5 mg\". The GraphQL face cannot express that shape and returns a scalar 5 mg; the recorded value is the published one and is not contradicted."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": null,
+          "band_max": 5,
+          "anchor": null,
+          "anchor_note": "No band minimum is published — the value is an upper bound (\"< 5 mg\"), so the anchor rule does not apply."
+        },
+        "light": {
+          "band_min": 5,
+          "band_max": 10,
+          "anchor": 5
+        },
+        "common": {
+          "band_min": 10,
+          "band_max": 30,
+          "anchor": 10
+        },
+        "strong": {
+          "band_min": 30,
+          "band_max": 60,
+          "anchor": 30
+        },
+        "heavy": {
+          "band_min": 60,
+          "band_max": null,
+          "anchor": 60
+        }
+      }
+    },
+    {
+      "substance_key": "methamphetamine",
+      "route": "intravenous",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Methamphetamine",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07",
+        "face_note": "The published threshold is an upper bound, \"< 5 mg\". The GraphQL face cannot express that shape and returns a scalar 5 mg; the recorded value is the published one and is not contradicted."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": null,
+          "band_max": 5,
+          "anchor": null,
+          "anchor_note": "No band minimum is published — the value is an upper bound (\"< 5 mg\"), so the anchor rule does not apply."
+        },
+        "light": {
+          "band_min": 5,
+          "band_max": 10,
+          "anchor": 5
+        },
+        "common": {
+          "band_min": 10,
+          "band_max": 30,
+          "anchor": 10
+        },
+        "strong": {
+          "band_min": 30,
+          "band_max": 40,
+          "anchor": 30
+        },
+        "heavy": {
+          "band_min": 40,
+          "band_max": null,
+          "anchor": 40
+        }
+      }
+    },
+    {
+      "substance_key": "ethanol",
+      "route": "oral",
+      "unit": "g",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Alcohol",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07",
+        "face_note": "The published band strings carry a markdown link to the source page's \"Standard drink\" section; the link markup is stripped here. Numbers, unit and open-top marker are unchanged."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 10,
+          "band_max": 10,
+          "anchor": 10
+        },
+        "light": {
+          "band_min": 10,
+          "band_max": 20,
+          "anchor": 10
+        },
+        "common": {
+          "band_min": 20,
+          "band_max": 30,
+          "anchor": 20
+        },
+        "strong": {
+          "band_min": 30,
+          "band_max": 40,
+          "anchor": 30
+        },
+        "heavy": {
+          "band_min": 40,
+          "band_max": null,
+          "anchor": 40
+        }
+      }
+    },
+    {
+      "substance_key": "ghb",
+      "route": "oral",
+      "unit": "g",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/GHB",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07",
+        "face_note": "The published heavy band string carries inline prose after the number. Only the band is transcribed here; the prose is not reproduced."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 0.5,
+          "band_max": 0.5,
+          "anchor": 0.5
+        },
+        "light": {
+          "band_min": 0.5,
+          "band_max": 1,
+          "anchor": 0.5
+        },
+        "common": {
+          "band_min": 1,
+          "band_max": 2.5,
+          "anchor": 1
+        },
+        "strong": {
+          "band_min": 2.5,
+          "band_max": 4,
+          "anchor": 2.5
+        },
+        "heavy": {
+          "band_min": 4,
+          "band_max": null,
+          "anchor": 4
+        }
+      }
+    },
+    {
+      "substance_key": "psilocin",
+      "route": "oral",
+      "unit": "mg",
+      "unit_qualifier": "Psilocybin",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Psilocybin_mushrooms",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-07",
+        "face_note": "Read the template wikitext face, not the GraphQL one: GraphQL drops the \"Psilocybin\" unit qualifier and returns a bare \"mg\", which reads as a ~100x error against the article body's dried-mushroom-gram basis."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 2.5,
+          "band_max": 2.5,
+          "anchor": 2.5
+        },
+        "light": {
+          "band_min": 2.5,
+          "band_max": 10,
+          "anchor": 2.5
+        },
+        "common": {
+          "band_min": 10,
+          "band_max": 25,
+          "anchor": 10
+        },
+        "strong": {
+          "band_min": 25,
+          "band_max": 50,
+          "anchor": 25
+        },
+        "heavy": {
+          "band_min": 50,
+          "band_max": null,
+          "anchor": 50
+        }
+      }
+    },
+    {
+      "substance_key": "heroin",
+      "route": "insufflated",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Heroin",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "revision": "Template:SubstanceBox/Heroin revid 157061 (2023-05-28)",
+        "fetched": "2026-08-08"
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 5,
+          "band_max": 5,
+          "anchor": 5
+        },
+        "light": {
+          "band_min": 7.5,
+          "band_max": 20,
+          "anchor": 7.5
+        },
+        "common": {
+          "band_min": 20,
+          "band_max": 35,
+          "anchor": 20
+        },
+        "strong": {
+          "band_min": 35,
+          "band_max": 50,
+          "anchor": 35
+        },
+        "heavy": {
+          "band_min": 50,
+          "band_max": null,
+          "anchor": 50
+        }
+      }
+    },
+    {
+      "substance_key": "lsd",
+      "route": "oral",
+      "unit": "µg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/LSD",
+        "template": "Template:SubstanceBox/LSD",
+        "faces_read": [
+          "template-wikitext"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-06",
+        "face_note": "PsychonautWiki publishes exactly one populated LSD band, filed under a Sublingual heading; its Oral block is enabled but empty. The heading is a filing label rather than a route claim — the bioavailability citation under it (PMID 40418105) is itself an oral study."
+      },
+      "tier_source_route": "sublingual",
+      "tiers": {
+        "threshold": {
+          "band_min": 15,
+          "band_max": 15,
+          "anchor": 15
+        },
+        "light": {
+          "band_min": 15,
+          "band_max": 75,
+          "anchor": 15
+        },
+        "common": {
+          "band_min": 75,
+          "band_max": 150,
+          "anchor": 75
+        },
+        "strong": {
+          "band_min": 150,
+          "band_max": 300,
+          "anchor": 150
+        },
+        "heavy": {
+          "band_min": 300,
+          "band_max": null,
+          "anchor": 300
+        }
+      }
+    },
+    {
+      "substance_key": "clonazepam",
+      "route": "oral",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Clonazepam",
+        "template": "Template:SubstanceBox/Clonazepam",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-06"
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 0.1,
+          "band_max": 0.1,
+          "anchor": 0.1
+        },
+        "light": {
+          "band_min": 0.25,
+          "band_max": 0.5,
+          "anchor": 0.25
+        },
+        "common": {
+          "band_min": 0.5,
+          "band_max": 1,
+          "anchor": 0.5
+        },
+        "strong": {
+          "band_min": 1,
+          "band_max": 2,
+          "anchor": 1
+        },
+        "heavy": {
+          "band_min": 2,
+          "band_max": null,
+          "anchor": 2
+        }
+      }
+    },
+    {
+      "substance_key": "d-amphetamine",
+      "route": "oral",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Dextroamphetamine",
+        "template": "Template:SubstanceBox/Dextroamphetamine",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-06"
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 3.75,
+          "band_max": 3.75,
+          "anchor": 3.75
+        },
+        "light": {
+          "band_min": 3.75,
+          "band_max": 10,
+          "anchor": 3.75
+        },
+        "common": {
+          "band_min": 10,
+          "band_max": 16,
+          "anchor": 10
+        },
+        "strong": {
+          "band_min": 16,
+          "band_max": 30,
+          "anchor": 16
+        },
+        "heavy": {
+          "band_min": 30,
+          "band_max": null,
+          "anchor": 30
+        }
+      }
+    },
+    {
+      "substance_key": "alprazolam",
+      "route": "oral",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Alprazolam",
+        "template": "Template:SubstanceBox/Alprazolam",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-06",
+        "face_note": "PsychonautWiki also publishes an Inhaled band for this substance (common 0.25-0.5, heavy 1 mg +). It is a different route and is not transcribed on this row."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 0.1,
+          "band_max": 0.1,
+          "anchor": 0.1
+        },
+        "light": {
+          "band_min": 0.25,
+          "band_max": 0.5,
+          "anchor": 0.25
+        },
+        "common": {
+          "band_min": 0.5,
+          "band_max": 1.5,
+          "anchor": 0.5
+        },
+        "strong": {
+          "band_min": 1.5,
+          "band_max": 2,
+          "anchor": 1.5
+        },
+        "heavy": {
+          "band_min": 2,
+          "band_max": null,
+          "anchor": 2
+        }
+      }
+    },
+    {
+      "substance_key": "lorazepam",
+      "route": "oral",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Lorazepam",
+        "faces_read": [
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "revision": "rendered article pinned at revid 154063",
+        "fetched": "2026-08-06",
+        "face_note": "The rendered article is a cached expansion, hence the pin. The GraphQL face was read too and agrees. A third face — the template wikitext, four months newer — disagrees; it is transcribed below under `contested` rather than averaged or reconciled with this one."
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 0.1,
+          "band_max": 0.1,
+          "anchor": 0.1
+        },
+        "light": {
+          "band_min": 0.25,
+          "band_max": 0.5,
+          "anchor": 0.25
+        },
+        "common": {
+          "band_min": 0.5,
+          "band_max": 1.5,
+          "anchor": 0.5
+        },
+        "strong": {
+          "band_min": 1.5,
+          "band_max": 2,
+          "anchor": 1.5
+        },
+        "heavy": {
+          "band_min": 2,
+          "band_max": 3,
+          "anchor": 2
+        }
+      },
+      "contested": {
+        "note": "Two published faces disagree. Both are transcribed; neither is reconciled.",
+        "other_face": {
+          "source": {
+            "work": "PsychonautWiki",
+            "template": "Template:SubstanceBox/Lorazepam",
+            "revision": "revision timestamp 2026-04-13T00:28:59Z",
+            "faces_read": [
+              "template-wikitext"
+            ],
+            "fetched": "2026-08-06"
+          },
+          "unit": "mg",
+          "tiers": {
+            "threshold": {
+              "band_min": 0.2,
+              "band_max": 0.2,
+              "anchor": 0.2
+            },
+            "light": {
+              "band_min": 0.5,
+              "band_max": 1,
+              "anchor": 0.5
+            },
+            "common": {
+              "band_min": 1,
+              "band_max": 3,
+              "anchor": 1
+            },
+            "strong": {
+              "band_min": 3,
+              "band_max": 4,
+              "anchor": 3
+            },
+            "heavy": {
+              "band_min": 4,
+              "band_max": null,
+              "anchor": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "substance_key": "diazepam",
+      "route": "oral",
+      "unit": "mg",
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Diazepam",
+        "template": "Template:SubstanceBox/Diazepam",
+        "faces_read": [
+          "template-wikitext",
+          "rendered-article",
+          "graphql-api"
+        ],
+        "faces_agree": true,
+        "fetched": "2026-08-06"
+      },
+      "tiers": {
+        "threshold": {
+          "band_min": 1,
+          "band_max": 1,
+          "anchor": 1
+        },
+        "light": {
+          "band_min": 2.5,
+          "band_max": 5,
+          "anchor": 2.5
+        },
+        "common": {
+          "band_min": 5,
+          "band_max": 15,
+          "anchor": 5
+        },
+        "strong": {
+          "band_min": 15,
+          "band_max": 30,
+          "anchor": 15
+        },
+        "heavy": {
+          "band_min": 30,
+          "band_max": null,
+          "anchor": 30
+        }
+      }
+    },
+    {
+      "substance_key": "ketamine",
+      "route": "subcutaneous",
+      "unit": null,
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Ketamine"
+      },
+      "tiers": null,
+      "tiers_absent_reason": "No published recreational band exists for either of these routes. PsychonautWiki publishes Oral and Insufflated bands for ketamine only, and neither is one of these two routes. No band is borrowed, interpolated or substituted."
+    },
+    {
+      "substance_key": "ketamine",
+      "route": "intramuscular",
+      "unit": null,
+      "source": {
+        "work": "PsychonautWiki",
+        "page": "https://psychonautwiki.org/wiki/Ketamine"
+      },
+      "tiers": null,
+      "tiers_absent_reason": "No published recreational band exists for either of these routes. PsychonautWiki publishes Oral and Insufflated bands for ketamine only, and neither is one of these two routes. No band is borrowed, interpolated or substituted."
+    }
+  ]
+}

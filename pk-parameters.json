@@ -1,0 +1,2113 @@
+{
+  "dataset": "SafeDose pharmacokinetic parameters",
+  "version": "1.0",
+  "parameter_set_version": 2,
+  "published": "2026-08-16",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Pharmacokinetic parameters are taken from FDA prescribing information published via DailyMed (https://dailymed.nlm.nih.gov), a work of the United States government in the public domain; from European Medicines Agency summaries of product characteristics (https://www.ema.europa.eu) — source: European Medicines Agency; and from peer-reviewed pharmacokinetic literature, cited per value. Neither agency endorses SafeDose.",
+  "note": "These parameters are not PsychonautWiki's and carry no inbound Creative Commons obligation. They are published under CC BY 4.0 alongside the dose tiers so that the whole dataset travels under one licence.",
+  "provenance_marks": {
+    "F": "read in the source's own table or text after fetching it",
+    "S": "abstract or secondary citation",
+    "D": "derived, with the equation and inputs shown in the value's note",
+    "-": "not applicable"
+  },
+  "blocks": [
+    {
+      "substance": "MDMA",
+      "substance_key": "mdma",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "compartments": 1,
+      "absorption": "parallel zero-order + first-order, with lag",
+      "provenance_tier": "page-fetched popPK",
+      "dose_basis": "administered mg MDMA, MASS basis. The dose entry is what the user states they took, and no bioavailability conversion is applied to it: F is NOT ESTIMABLE on this row (oral-only data, every parameter is /F), so the /F terms already carry it. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "constraints": [
+        "never_mix_with:adr-0002-autoinhibition-0.72"
+      ],
+      "source": {
+        "citation": "PMID 39592887 · doi 10.1002/psp4.13282",
+        "location": "Table 2 (popPK); Table S2 (PBPK inputs); Table S4 (demographics)"
+      },
+      "parameters": {
+        "ka": {
+          "value": 1.17,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.602,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "RSE 8.3% (PRECISION, not variability). IIV omega = 0.602 [F] — the paper prints '60.2 %CV' but DEFINES its %CV as sqrt(omega^2)x100 = omega x100, so the printed figure is an OMEGA, not a CV. Exact lognormal CV = sqrt(exp(0.602^2)-1)x100 = 66.1 %CV [D]. Table 2"
+        },
+        "ALAG1": {
+          "value": 0.322,
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "⚠️ SOURCED NEGATIVE, not a gap: no IIV estimated. The source built the population model, looked, and fitted no between-subject random effect on this parameter — evidence about the drug, confirmed at source (RES-017 §4.1). Do NOT flatten to null."
+        },
+        "D1": {
+          "value": 0.304,
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": 1.53,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "zero-order input duration. IIV omega = 1.53 [F] — the paper prints '153 %CV' but its '%CV' is defined as sqrt(omega^2)x100 = omega x100. ⚠️ AT THIS MAGNITUDE THE MISLABEL DOUBLES THE SPREAD: exact lognormal CV = sqrt(exp(1.53^2)-1)x100 = 306 %CV [D], not 153. The transcription is FAITHFUL to the table; the table's label is what is wrong. Harmless at small omega, not here."
+        },
+        "V2_F": {
+          "value": 462,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": 0.199,
+            "unit": "omega",
+            "mark": "F",
+            "corr": {
+              "pair": [
+                "CL_F",
+                "V2_F"
+              ],
+              "value": 0.67,
+              "mark": "F"
+            }
+          },
+          "note": "IIV omega = 0.199 [F] (printed '19.9 %CV', same omega-as-CV mislabel); exact lognormal CV = 20.1 %CV [D]. corr. with CL/F r=0.67 — a correlation coefficient from the omega block (Table 2 footnote a), not a variability figure. ⚠️ RECORDED ONCE, HERE ONLY: CL_F carries no corr: map, and that is not an absence of correlation. BINDING under D45d — a propagator must use it, not assume independence. Sign of the CROSS-TERM is sign(rho x s_CL x s_V2) on SIGNED sensitivities, not the sign of 0.67 alone."
+        },
+        "CL_F": {
+          "value": 41.5,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": 0.305,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "IIV omega = 0.305 [F] (printed '30.5 %CV', same mislabel); exact lognormal CV = 31.2 %CV [D]"
+        },
+        "ke": {
+          "value": 0.09,
+          "unit": "h^-1",
+          "mark": "D",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "= CL/F ÷ V2/F = 41.5/462"
+        },
+        "t_half": {
+          "value": 7.7,
+          "unit": "h",
+          "mark": "D",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "= ln2/ke"
+        },
+        "F": {
+          "value": null,
+          "mark": "-",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "not estimable — oral-only data; every parameter is /F"
+        },
+        "f_met_to_MDA": {
+          "value": 0.1,
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "FIXED in the model, not estimated"
+        }
+      },
+      "covariates": {
+        "weight_on_CL_F": {
+          "exponent": 1.03,
+          "mark": "F"
+        },
+        "weight_on_V2_F": {
+          "exponent": 0.885,
+          "mark": "F"
+        },
+        "fed_on_ka": {
+          "value": -0.484,
+          "mark": "F",
+          "note": "49% slower absorption when fed"
+        }
+      },
+      "residual": {
+        "proportional": 0.207,
+        "mark": "F",
+        "note": "plus study-specific additive terms"
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "Four fitted between-subject random effects (Table 2, n = 65 across two pooled studies), plus ONE SOURCED NEGATIVE on ALAG1. ⚠️ UNIT TRAP — the paper's '%CV' column is defined verbatim as 'sqrt(omega^2) x 100 (%)', which is omega x 100, NOT the exact lognormal CV. Every figure in the parameter notes above is therefore recorded as an OMEGA with the exact CV alongside as [D]. At D1 the difference is not cosmetic: omega 1.53 is 306 %CV, double the 153 the table implies, and it is the widest term on the row. — Spread across the four omegas: 0.199 to 1.53, i.e. 20.1 to 306 %CV [D] — a 15x range. ⚠️ NO omega draws this envelope — RULED D45: all four compose. The width is computed by propagating every one of them through the model, per timepoint, with signed sensitivities applied and floored at x2 (D45a/D45e); see the section '`envelope: sourced` is computed, not read'. ⚠️ corr(CL/F, V2/F) = 0.67 is published and BINDING (D45d) — it now sits in a first-class `corr:` field on V2_F, not only in prose. No shrinkage is reported anywhere in the paper. The MDA metabolite block carries its own IIVs (CLM 32.0, QM 46.8, V4 35.2, same mislabelled convention); SafeDose ships parent-only so they are out of scope but they exist."
+      }
+    },
+    {
+      "substance": "THC",
+      "substance_key": "thc",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "smoked",
+      "model_family": "first-order compartmental",
+      "compartments": 3,
+      "absorption": "instantaneous bolus into V1 — no absorption phase, no ka, no Tlag",
+      "provenance_tier": "page-fetched popPK",
+      "source": {
+        "citation": "Sempio 2020 · PMC7080615",
+        "location": "Table 2"
+      },
+      "parameters": {
+        "V1": {
+          "value": 28.3,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": 0.09,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "±3.61 SE (PRECISION). IIV: omega^2 = 0.09 [F] — Table 2's dedicated variability column. Table 2 labels it 'VC'. ✅ CONVENTION RULED, NOT PRINTED: the source contradicts itself and D61 (owner, 2026-08-09) ruled the column the VARIANCE reading; D65 applied it 2026-08-13. Read the omega-vs-omega^2 caveat below — it is now headed RESOLVED, and it is why this figure reads omega2 while its source states two conventions."
+        },
+        "V2": {
+          "value": 45.5,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "±5.37 SE (PRECISION). ⚠️ SOURCED NEGATIVE — NO random effect on this parameter."
+        },
+        "V3": {
+          "value": 3327,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "±736 SE (PRECISION). ⚠️ SOURCED NEGATIVE — NO random effect on this parameter."
+        },
+        "Q2": {
+          "value": 1.35,
+          "unit": "L/min",
+          "mark": "F",
+          "iiv": {
+            "value": 0.11,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "±0.27 SE (PRECISION). IIV: omega^2 = 0.11 [F] — Table 2 labels it 'Cl2'. ✅ CONVENTION RULED, NOT PRINTED: D61 (owner, 2026-08-09) ruled Sempio's column the VARIANCE reading; D65 applied it 2026-08-13. Read the omega-vs-omega^2 caveat below before treating this as a printed convention."
+        },
+        "Q3": {
+          "value": 1.3,
+          "unit": "L/min",
+          "mark": "F",
+          "iiv": {
+            "value": 0.21,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "±0.30 SE (PRECISION). IIV: omega^2 = 0.21 [F] — Table 2 labels it 'Cl3'. The largest term on the row. ✅ CONVENTION RULED, NOT PRINTED: D61 (owner, 2026-08-09) ruled Sempio's column the VARIANCE reading; D65 applied it 2026-08-13. Read the omega-vs-omega^2 caveat below before treating this as a printed convention."
+        },
+        "CL": {
+          "value": 0.72,
+          "unit": "L/min",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "±0.10 SE = 43.2 L/h (PRECISION). ⚠️⚠️ SOURCED NEGATIVE, AND IT IS THE SHARP ONE — 'Cle', the elimination clearance, carries NO random effect. This is the parameter that sets the terminal phase, so THE TERMINAL PHASE OF THIS ROW IS UNENVELOPED even though the row has measured IIV elsewhere. RES-017 §3.1."
+        },
+        "Vdss": {
+          "value": 3401,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "±788 SE (PRECISION). ⚠️ NOT A SOURCED NEGATIVE — Vdss is DERIVED from the volumes, so it has no random effect of its own by construction. Do not count it as a fifth negative on this row."
+        },
+        "f": {
+          "value": "not shipped",
+          "mark": "-",
+          "iiv": {
+            "value": 0.11,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "⚠️ AN EXPLICIT SENTINEL, NOT A NULL. Recorded only so its IIV is not mistaken for an F IIV. 'f' is Sempio's estimated RATIO OF INHALED DOSE between the smaller and the larger cigarette, and it carries omega^2 = 0.11 [F]. That is between-subject variability in relative inhaled dose, NOT in bioavailability. Do NOT read it as an IIV on F below, and do not let it into a curve. ⛔ THAT BAN IS MACHINE-ENFORCED, NOT PROSE — the engine's parameter-selection path excludes this figure because this parameter's own value is the 'not shipped' text sentinel and not solvable material, the same rule gate 1 applies. Do not walk row.parameters taking every stated figure. ✅ CONVENTION RULED, NOT PRINTED: D61 (owner, 2026-08-09) ruled Sempio's column the VARIANCE reading and D65 applied it 2026-08-13; the retype changed this figure's unit and nothing else about it."
+        },
+        "t_half_terminal": {
+          "value": 3.5,
+          "unit": "days",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": ""
+        },
+        "F": {
+          "value": 0.25,
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "ASSUMED in the source, not estimated — CL and all volumes are conditional on it. INTERNAL TO THE FIT: the dose input is the ADMINISTERED mg THC; do NOT apply this as a conversion on a dose entry (see caveats)"
+        }
+      },
+      "dose_basis": "administered mg THC (cigarette content), MASS basis, no delivered-dose conversion — RES-010 §E1",
+      "constraints": [
+        "never_multiply_by_dose:F",
+        "never_mix_with:heuberger"
+      ],
+      "initialisation": {
+        "chronic_user_C1": {
+          "value": 7.6,
+          "unit": "ug/L",
+          "mark": "F",
+          "note": "Newmeyer/Huestis PMC4570940, median (0.8–18.7), n=11"
+        }
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "LANDED 2026-08-08 after being withheld pending the width ruling. Sempio fitted between-subject random effects on VC, Cl2, Cl3 and f — Table 2's omega^2 column, footnoted verbatim 'omega2 = intersubject variability'. The earlier record of 'IIV is not reported' was FALSE and is retracted in the caveats. — WHY sourced AND NOT '0.5x-2.0x', ON ONE ARGUMENT ONLY: envelope is FULLY DETERMINED BY state, and state is forced by the evidence — a fitted population random effect is what sourced-measured means, so no other state is true and no other envelope is legal. Writing '0.5x-2.0x' here would have been one of only two state/envelope disagreements in this file and would have made the drift check fire on a correct row. — Cle carries no random effect, so under D45 the TERMINAL PHASE HAS ZERO VARIANCE — a bare line, which ADR-0001 §4 abolishes. ✅ D45a's FLOOR is what covers it: max(propagated, x2) per timepoint, so the terminal phase draws the x2 default. The drawn result is identical either way, which is why determinism alone settles the encoding. — ✅ THE HOLD IS DISCHARGED — D65, 2026-08-13. This passage used to read 'THIS ROW'S BAND CANNOT BE COMPUTED AT ALL TODAY... THE HOLD STANDS: do not compute this band until the omega-vs-omega^2 question is ruled'. THE QUESTION IS RULED. Sempio's column is the VARIANCE (omega^2) reading — D61 (owner, 2026-08-09), applied to the data by D65 after the owner's 2026-08-10 ruling that ADR-0001 section 8 wins where it and ADR-0009 section 7 disagreed. The four figures are retyped omega2 and the row PROPAGATES. — The arithmetic that was already established stands unchanged: THREE omegas — VC, Cl2 and Cl3 — composed per timepoint under D45e with sensitivities, the omega^2 reading EXCEEDS THE x2 FLOOR FROM ~0.5 h TO ~3 h, peaking at 2.20x at 2 h; the omega reading would have been FLOORED EVERYWHERE (max 1.43x). The figures are RES-021 section 6, which reproduces the session's per-timepoint solve as given and does not re-derive it. — ⚠️⚠️ 2.20x IS A LOWER BOUND, NOT THE ENVELOPE — IT COMPOSES THREE OMEGAS AND THIS MODEL PUBLISHES FOUR. Sempio fitted random effects on VC, Cl2, Cl3 AND f; the circulating exceedance table composes the first three. D61, verbatim: 'The model publishes FOUR omegas, not three... Under D45 every published term composes and variances add, so including f can only WIDEN the band. Whether it applies to a single-dose render is a #74 modelling question — but it is not a transcription gap.' So do not quote 2.20x without the count: an under-stated band is the unsafe direction, and it is the defect D65 exists to correct. ⛔ AND DO NOT CLOSE THE GAP BY WALKING f INTO THE SOLVE — see f's own note and ban (a) in `constraints:` above; that is #74's ruling to make, not an implementer's. ⚠️⚠️ SO THIS IS A WIDENING, AND THE INTERIM WAS WRONG IN THE UNSAFE DIRECTION: the x2 floor this row drew between #87 and D65 is NARROWER than the sourced envelope the evidence supports, and a too-narrow band reads as more precision than the evidence carries, which ADR-0009 section 5 says would invert D43. ⚠️ THE EXCEEDANCE SITS IN THE ACUTE INTOXICATION WINDOW, so the correction lands exactly where a user is looking. — ⚠️ A sensitivity-free exp(1.645 x omega) shortcut gives 2.13x here and is RIGHT BY LUCK — Cl3's sensitivity happens to be ~1 at that time. The same shortcut on clonazepam gives 2.28x against a true 1.64x. NEVER use it. ⚠️ AND s_Cl3 CHANGES SIGN AT ~5 h: a correlated propagator needs SIGNED sensitivities, not magnitudes."
+      }
+    },
+    {
+      "substance": "methamphetamine",
+      "substance_key": "methamphetamine",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "enantiomer": "S-(+) / d-",
+      "model_family": "first-order compartmental",
+      "compartments": 1,
+      "provenance_tier": "page-fetched primary (NCA crossover, not popPK)",
+      "dose_basis": "administered mg methamphetamine, MASS basis, ABSOLUTE-DOSE basis — RULED D25. ⚠️ The smoked route's published 0.67 is a fraction OF DELIVERED DOSE and MUST NOT be applied to a dose entry: a user logging '30 mg smoked' states what they loaded, not what the pipe delivered. Applying it to an absolute entry over-reads ~1.8x, which is why the row ships 0.374. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "constraints": [
+        "never_multiply_by_dose:routes.smoked.F",
+        "never_multiply_by_dose:routes.insufflated.F"
+      ],
+      "source": {
+        "citation": "2003 · PMID 14586388",
+        "location": "Results"
+      },
+      "disposition_shared": {
+        "CL": {
+          "value": 272,
+          "unit": "mL/h/kg",
+          "mark": "F",
+          "note": "IV arm; = 19.04 L/h at 70 kg [D]"
+        },
+        "Vss": {
+          "value": 4.2,
+          "unit": "L/kg",
+          "mark": "F",
+          "note": "IV arm; = 294 L at 70 kg [D]"
+        },
+        "MRT": {
+          "value": 16,
+          "unit": "h",
+          "mark": "F",
+          "note": "IV arm"
+        },
+        "ke": {
+          "value": 0.0648,
+          "unit": "h^-1",
+          "mark": "D",
+          "note": "= CL/Vss = 0.272/4.2; independently = ln2/10.7 h — the two agree to 4 s.f."
+        }
+      },
+      "routes": [
+        {
+          "route": "intravenous",
+          "absorption": "bolus — no absorption phase",
+          "t_half": {
+            "value": 11.4,
+            "unit": "h",
+            "mark": "F"
+          },
+          "F": {
+            "value": 1.0,
+            "mark": "D",
+            "note": "definitional for IV"
+          }
+        },
+        {
+          "route": "smoked",
+          "absorption": "first-order",
+          "F": {
+            "value": 0.374,
+            "mark": "F",
+            "note": "RULED D25: absolute-dose basis. The 67% figure is of DELIVERED dose and MUST NOT be applied to a dose entry — a user logging '30 mg smoked' states what they loaded, not what the pipe delivered. Applying 0.67 to an absolute entry over-reads ~1.8x."
+          },
+          "tmax": {
+            "value": 2.5,
+            "unit": "h",
+            "mark": "F"
+          },
+          "t_half": {
+            "value": 10.7,
+            "unit": "h",
+            "mark": "F"
+          },
+          "ka": {
+            "value": 1.25,
+            "unit": "h^-1",
+            "mark": "D",
+            "note": "solve tmax = ln(ka/ke)/(ka-ke) for tmax 2.5 h, ke 0.0648 h^-1 -> 1.248"
+          }
+        },
+        {
+          "route": "insufflated",
+          "absorption": "first-order",
+          "F": {
+            "value": 0.79,
+            "mark": "F"
+          },
+          "tmax": {
+            "value": 2.7,
+            "unit": "h",
+            "mark": "F"
+          },
+          "t_half": {
+            "value": 10.7,
+            "unit": "h",
+            "mark": "F"
+          },
+          "ka": {
+            "value": 1.12,
+            "unit": "h^-1",
+            "mark": "D",
+            "note": "same solve at tmax 2.7 h -> 1.121"
+          }
+        }
+      ],
+      "iiv": {
+        "state": "not-investigated",
+        "envelope": "0.5x-2.0x",
+        "mark": "-",
+        "note": "⚠️ NO POPULATION MODEL EXISTS FOR THIS SUBSTANCE, so no omega can exist. Harris 2003 confirms from its own abstract that parameters were derived 'by noncompartmental methods', n = 8 — an NCA crossover has no random-effects structure to estimate. RE-READING THE SHIPPED SOURCE CAN NEVER CLOSE THIS; only a different kind of study would. — And this row is worse off than that: the abstract carries NO SD, CV or range on any parameter either, and the Wiley full text was unreachable, so NOT EVEN DESCRIPTIVE SPREAD was obtained. That is why the state is not-investigated rather than sourced-not-as-parameter-iiv — the source is silent on variability, not merely silent on omegas. A bounded 4-query sweep (RES-017 §4.3-4.5) found no adult methamphetamine popPK at all: hits were a dextroamphetamine popPK (different molecule), a mouse study, and PBPK models. The known PBPK (PMC7250368) assumes its ka and simulates a single representative subject — no random effects. — Named next candidates, BOTH NCA and therefore structurally incapable of yielding an omega: Kim 2004 (Ther Drug Monit, n = 13) and Mendelson 2006 (PMID 17015058). ⚠️ SECOND-HAND, DO NOT SHIP: PMC7250368 cites Kim 2004 for a 56% CV in methamphetamine RENAL clearance — across-subject descriptive spread on renal CL only, read second-hand, not verified at source. Under D40 all three routes take the x2 default and its derivation is ASSUMED."
+      }
+    },
+    {
+      "substance": "LSD",
+      "substance_key": "lsd",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "compartments": 1,
+      "absorption": "first-order, no lag",
+      "provenance_tier": "page-fetched popPK",
+      "dose_basis": "administered µg LSD, MASS basis. The source's fitted arm is 100 µg. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "constraints": [
+        "never_mix_with:morse-2025"
+      ],
+      "source": {
+        "citation": "Dolder 2017 · PMID 28197931 · via PMC5591798",
+        "location": "Table 1 (100 µg arm, geometric mean with 95% CI)"
+      },
+      "parameters": {
+        "k01": {
+          "value": 1.4,
+          "unit": "h^-1",
+          "mark": "F",
+          "note": "absorption; 95% CI 1.2–4.1"
+        },
+        "lambda": {
+          "value": 0.27,
+          "unit": "h^-1",
+          "mark": "F",
+          "note": "elimination; 95% CI 0.24–0.31"
+        },
+        "Vd": {
+          "value": 46,
+          "unit": "L",
+          "mark": "F",
+          "note": "95% CI 35–76"
+        },
+        "Tlag": {
+          "value": 0,
+          "unit": "h",
+          "mark": "F",
+          "note": "explicitly no lag time"
+        },
+        "t_half": {
+          "value": 2.6,
+          "unit": "h",
+          "mark": "F",
+          "note": "95% CI 2.4–3.0"
+        },
+        "tmax": {
+          "value": 1.4,
+          "unit": "h",
+          "mark": "F",
+          "note": "95% CI 1.3–2.1"
+        },
+        "Cmax": {
+          "value": 1.3,
+          "unit": "ng/mL",
+          "mark": "F",
+          "note": "at 100 µg"
+        },
+        "CL_F": {
+          "value": 12.4,
+          "unit": "L/h",
+          "mark": "D",
+          "note": "= Vd × lambda = 46 × 0.27; NOT reported in the paper"
+        },
+        "F": {
+          "value": null,
+          "mark": "-",
+          "note": "no IV arm was dosed — absolute F cannot be calculated"
+        }
+      },
+      "iiv": {
+        "state": "sourced-not-as-parameter-iiv",
+        "envelope": "0.5x-2.0x",
+        "mark": "-",
+        "note": "⚠️ EVERY 95% CI IN THE PARAMETER NOTES ABOVE IS PRECISION OF THE GEOMETRIC MEAN, NOT SPREAD. Table 1's own header reads 'Geometric mean (95% CI)'. D40 rejects the CI as an envelope basis BY NAME — a tight CI on a variable drug draws a narrow envelope, i.e. confidence in the dangerous direction. Anything harvesting this row mechanically will find only those CIs, so this block exists partly to bar that read. — DOLDER IS NOT A POPULATION MODEL. Methods verbatim: 'All of the analyses were performed using Phoenix WinNonlin 6.4... Pharmacokinetic parameters were estimated using compartmental modeling' — PER-SUBJECT individual fits, no NLME, no OMEGA matrix. So no fitted omega exists on any parameter and none can be recovered: the supplement is figures only, there is no per-subject parameter listing, and backing a geometric SD out of a CI of the mean is the D40 trap restated in arithmetic. — BETWEEN-SUBJECT SPREAD *WAS* REPORTED, which is why this is not not-investigated: Table 1's 100 ug arm prints Range rows [F] — k01 0.31-9.9, lambda 0.17-0.50, Vd 24-270 L, CL/F 5.2-103 L/h — plus the prose 'Plasma concentrations varied considerably between subjects, especially at the lower 100-ug dose.' An observed min-max in a small n is an extremum, not a distributional parameter, so NO %CV WAS DERIVED FROM IT. — 🔵 THE LSD NEGATIVE IS DOUBLY CONFIRMED AND CLOSED. Arikci 2025 (PMC12355019) is also NCA ('estimated using non-compartmental methods'), zero hits for IIV/BSV/omega/NONMEM; its only CV is inter-assay analytical precision (<=7.4%). Holze 2024 (PMID 37596682) — the LSD twin of the psilocybin paper at row 16, same group and method, n = 28 — reports geometric mean (95% CI) plus Range and NO IIV column, NO omega, NO population model. NO HOLZE LSD popPK EXISTS. ➡️ LSD draws x2 REGARDLESS of whether this row stays on Dolder or moves to either candidate; the source-selection question (#62) is real but it is NOT an IIV question. Under D40 this row takes the x2 default and its derivation is ASSUMED."
+      }
+    },
+    {
+      "substance": "clonazepam",
+      "substance_key": "clonazepam",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "compartments": 2,
+      "absorption": "MIXTURE MODEL — two ka populations (see caveat; unresolved for a single rendered curve)",
+      "provenance_tier": "page-fetched popPK",
+      "dose_basis": "administered mg clonazepam, MASS basis. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "constraints": [],
+      "source": {
+        "citation": "Kruizinga 2021 · PMC9299763",
+        "location": "Table 2"
+      },
+      "parameters": {
+        "ka": {
+          "value": 1.11,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.16,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "SHIP THIS (ruled D25). 75% (slow) arm. A real estimated parameter. IIV: omega^2 = 0.16 [F] — Table 2, row 'omega^2 ka - slow group'; shrinkage 2.24%, its own RSE 40.8%. ⚠️ CORRECTED 2026-08-08: this note previously read 'IIV 15 %CV', WHICH APPEARS NOWHERE IN KRUIZINGA — see the caveat below. The exact lognormal CV is sqrt(exp(0.16)-1)x100 = 41.7 %CV [D], ~2.8x the retracted figure; the sqrt(omega^2) approximation gives 40%. NATIVE omega^2 IS PRIMARY — which transform SafeDose adopts is unruled (RES-017 §7.2). ⚠️ The pre-mixture omega^2 was 0.66, reduced to 0.16 by the mixture component; 0.66 is SUPERSEDED, do not use it."
+        },
+        "ka_fast": {
+          "value": 100,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "DO NOT SHIP. 25% arm, FIXED not estimated — the same defect that made diazepam's published KA unusable. Read as a fitting device for fast absorbers, not a physiological claim. Consequence: ~1 in 4 users see onset sooner than the curve shows; belongs in the uncertainty copy (#42)."
+        },
+        "Vc": {
+          "value": 109.5,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "⚠️ SOURCED NEGATIVE, DOUBLE-SOURCED — no IIV. Table 2's IIV block has no omega^2 for it, AND Results §3.1 states verbatim: 'Interindividual variability was identified on, in order of inclusion, absorption rate constant (ka), relative bioavailability (F plasma) and intercompartmental clearance.' Vc is not on that list. Evidence about the drug, not a gap in our search."
+        },
+        "Vp": {
+          "value": 130.6,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "⚠️ SOURCED NEGATIVE — no IIV. Same double source as Vc."
+        },
+        "CL": {
+          "value": 2.98,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "⚠️ SOURCED NEGATIVE — no IIV. Same double source as Vc. ⚠️ This is the elimination parameter, so as with row 2 the terminal phase of this row is unenveloped."
+        },
+        "Q": {
+          "value": 61.4,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": 0.25,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "IIV: omega^2 = 0.25 [F] — Table 2, shrinkage 0.33%, its own RSE 45.7%. ⚠️ CORRECTED 2026-08-08: this note previously read 'IIV 22 %CV', WHICH APPEARS NOWHERE IN KRUIZINGA — see the caveat below. Exact lognormal CV = sqrt(exp(0.25)-1)x100 = 53.3 %CV [D], ~2.4x the retracted figure; the sqrt(omega^2) approximation gives 50%. NATIVE omega^2 IS PRIMARY."
+        },
+        "F_plasma": {
+          "value": "not shipped",
+          "mark": "-",
+          "iiv": {
+            "value": 0.026,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "⚠️ A DROPPED IIV, RECOVERED 2026-08-08 (RES-017 §4.7). This file never recorded F_plasma, but it is one of the three parameters Kruizinga fitted an IIV on: omega^2 = 0.026 [F], shrinkage 3.98%, RSE 28.9%. Recorded so the row's variability is complete; the point estimate is a plasma-sub-model parameter SafeDose does not ship, hence the sentinel rather than a null. (F_saliva and Kel_saliva belong to the saliva sub-model and are out of scope entirely.)"
+        },
+        "t_half": {
+          "value": [
+            30,
+            40
+          ],
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "label range"
+        },
+        "F": {
+          "value": 0.9,
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "label"
+        },
+        "tmax": {
+          "value": [
+            1,
+            4
+          ],
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "label"
+        },
+        "protein_binding": {
+          "value": 0.85,
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "label"
+        }
+      },
+      "allometry": {
+        "CL": 0.75,
+        "volumes": 1.0,
+        "mark": "F",
+        "note": "weight only; no age, hepatic or CYP covariate reached significance"
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "Three fitted between-subject random effects (ka slow-arm omega^2 0.16, Q 0.25, F_plasma 0.026) and three SOURCED NEGATIVES (Vc, Vp, CL), the negatives double-sourced from Table 2 and Results §3.1. Unit convention is omega^2, A LOG-SCALE VARIANCE — the paper publishes no %CV column at all, so any percentage on this row is a [D] transform, never a read figure. ⚠️ IIV attaches to ONE ARM ONLY: the row is labelled 'omega^2 ka - slow group', and the 25% fast arm's ka = 100 h^-1 is FIXED with no eta. ⚠️ NO omega draws the envelope — RULED D45: all three compose, propagated per timepoint and floored at x2 (D45a/D45e). The three sourced negatives contribute exactly zero variance, which is why the floor carries this row — see the section '`envelope: sourced` is computed, not read'."
+      }
+    },
+    {
+      "substance": "ethanol",
+      "substance_key": "ethanol",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "saturable (Michaelis-Menten)",
+      "compartments": 2,
+      "absorption": "first-order",
+      "provenance_tier": "page-fetched popPK",
+      "dose_basis": "grams of ETHANOL, MASS basis, ABSOLUTE — not g/kg and not mL of a drink. Büsker's parameterisation is absolute throughout (Vmax g/h, V in L, Q in L/h) and the ONLY body-weight dependence in the model is (WEIGHT/ref)^1.49 on Vper. ⚠️ The predecessor set (Zekan) dosed 0.3 g/kg and carried per-kg volumes; a g/kg dose basis does NOT transfer to this set. Ethanol has no salt axis.",
+      "constraints": [
+        "never_mix_with:zekan-2023",
+        "never_mix_with:busker-venous-column-on-a-fasted-profile"
+      ],
+      "source": {
+        "citation": "Büsker S, Jones AW, Hahn RG, Taubert M, Klotz U, Schwab M, Fuhr U. \"Population Pharmacokinetics as a Tool to Reevaluate the Complex Disposition of Ethanol in the Fed and Fasted States.\" J Clin Pharmacol 2023;63(6):681-694 · PMID 36688276 · doi 10.1002/jcph.2205 — NONMEM 7.5.0, PsN 5.2.6, FOCE with INTERACTION. 2-compartment, first-order absorption, Michaelis-Menten elimination, ABSOLUTE parameterisation (Vmax in g/h, V in L, Q in L/h). Open access, CC-BY-NC.",
+        "location": "Table 4 (combined model, bootstrap n = 1000) for every point estimate, RSE%, shrinkage and CV%; Supplementary Material section 3 (the verbatim NONMEM control stream: $MODEL, $PK, $DES, $OMEGA) for the compartment chains, the two reference weights and the OMEGA structure. Data: 1510 BACs from 72 healthy subjects (60 M / 12 F, age 20-60, weight 47-100 kg) pooled from three studies — Jones (n = 48, all male, oral FASTED, CAPILLARY blood), Hahn (n = 12, IV, VENOUS), Ammon (n = 12, IV + oral/intraduodenal FED, VENOUS). RES-019 is the transcription of record.",
+        "replaces": "Zekan 2023 (Toxics 2023;11(9):793 · PMID 37755803 · doi 10.3390/toxics11090793) — a 3-compartment / per-kg NLME-SAEM fit on n = 8 males, 82-112 kg, with Km FIXED to a literature value and Vc/Vp/Vtotal as Table 1 regressor constants. ⚠️⚠️ THIS IS A WHOLE-SET REPLACEMENT (D56.6; ADR-0002 amendment 2026-08-08 section 2; ADR-0005 amendment 2026-08-08). It is an honest FORM change — 3-compartment/per-kg -> 2-compartment/absolute, with Km ESTIMATED rather than fixed — and NEVER a value graft. NO Zekan value survives in this block, and NO Büsker value may be grafted back onto a Zekan structure. Grafting either way is the back-fit ADR-0005 exists to bar. The Zekan-era caveats kept below the block are RECORD, not live parameters."
+      },
+      "parameters": {
+        "shared": {
+          "Vmax": {
+            "value": 6.31,
+            "unit": "g/h",
+            "mark": "F",
+            "iiv": {
+              "value": 13.5,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "RSE 2%; bootstrap median 6.3 [6.04-6.59]. ⚠️ ABSOLUTE g/h, NOT per-kg and NOT weight-scaled — body weight, TBW and BMI were all tested on Vmax and NONE was retained (see the weight-scaling caveat). Table 4 footnote a: this is the FASTED-state estimate, and Vmax,fed = Vmax,fasted x food_effect = 8.77 g/h [D]. IIV CV% = 13.5 [F], shrinkage 7%, RSE 11%, bootstrap 13.3 [10.5-16.4]; Table 4 footnote-defines CV% as 100 x sqrt(exp(omega^2)-1), so this is an EXACT LOGNORMAL CV and omega = 0.1344 [D]. ⚠️ Do NOT confuse with the 5.5 CV% IOV term recorded under iov below — that is within-person."
+          },
+          "food_effect_Vmax": {
+            "value": 1.39,
+            "unit": "factor",
+            "mark": "F",
+            "iiv": {
+              "value": 10.6,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "RSE 2%; bootstrap 1.39 [1.33-1.46]. Multiplier on Vmax in the FED state (VM = TVVM*EXP(ETA(2)+IOV_VM)*FE in the control stream). IIV CV% = 10.6 [F], shrinkage 29%, RSE 17%; omega = 0.1057 [D]. ⚠️ It carries its OWN eta — a solve that applies the 1.39 multiplier without drawing this eta is missing a variance term, and that exact defect was found and fixed in RES-019 section 7.5. ⚠️ Food arriving mid-profile is modelled HERE, as a time-varying Vmax multiplier within one chain (IF (STUDY.EQ.1.AND.TIME.GT.5) FLAG_FE=1), NOT as a switch between chains."
+          },
+          "BW_on_Vper_power": {
+            "value": 1.49,
+            "unit": "exponent",
+            "mark": "F",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "THETA(20) — a SINGLE power shared by both Vper terms. RSE 9%; bootstrap 1.5 [1.16-1.88]. ⚠️ This is the ONLY body-weight dependence in the entire model. Vmax, Vcen, Q, Ka, Km and F are NOT weight-scaled — applying 3/4-power or linear allometry to any of them is an invention, not a transcription. ⚠️ A power of 1.49 extrapolates viciously: the pooled weight range is 47-100 kg; at 47 kg (47/73.7)^1.49 = 0.51 and at 120 kg it is 2.1. Extrapolation beyond ~100 kg is unsupported and should be clamped or flagged. ⚠️ Its information is dominated by ONE all-male cohort — 48 of 72 subjects are Jones, capillary, median 80.25 kg, range 61-100 kg — so the model has almost no information about women or about low body weights on this term (n = 12 women in total). A covariate coefficient, never an estimated random effect: no omega can exist."
+          }
+        },
+        "oral_fasted": {
+          "Ka": {
+            "value": 3.64,
+            "unit": "h^-1",
+            "mark": "F",
+            "iiv": {
+              "value": 97.1,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "KAfasted, feeding DEPOTjones -> compartment 3 -> DADT(8), the CAPILLARY chain. RSE 12%; bootstrap 3.67 [2.95-4.68]. IIV CV% = 97.1 [F], shrinkage 5%, RSE 9%, bootstrap 97.1 [74.0-125.5]; omega = 0.8150 [D]. This is the widest term on the row and it dominates the first ~30 minutes."
+          },
+          "Vcen": {
+            "value": 32.6,
+            "unit": "L",
+            "mark": "F",
+            "weight_scaled": false,
+            "iiv": {
+              "value": "none-estimated",
+              "unit": "none",
+              "mark": "F"
+            },
+            "note": "V8. RSE 5%; bootstrap 32.7 [30.2-36.0]. ⚠️⚠️ SOURCED NEGATIVE, NOT A GAP: the control stream reads V8 = TVV8 — bare, with no EXP(ETA(...)) — and Table 4 correspondingly has no IIV row for it. On the oral fasted route Vcen is a FIXED CONSTANT in the Monte Carlo. It is not not-estimable (the parameter was estimated, and well: RSE 5%); the source built the population model, looked, and fitted no between-subject random effect. ⚠️ Do NOT fill it with a x2 default and do NOT substitute Vcen,venous = 11.1 L — that is a cross-site splice. ⚠️ AND DO NOT re-derive the row's envelope from this absence: the FED route floors with its eta fully intact, so a mechanism that blames this missing eta is wrong (see the verdict banner)."
+          },
+          "Q": {
+            "value": 47.7,
+            "unit": "L/h",
+            "mark": "F",
+            "weight_scaled": false,
+            "iiv": {
+              "value": 38.5,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "Q3, Qcapillary. RSE 10%; bootstrap 47.0 [37.1-56.5]. IIV CV% = 38.5 [F], shrinkage 14%, RSE 15%, bootstrap 38.0 [26.2-48.5]; omega = 0.3718 [D]."
+          },
+          "Vper": {
+            "value": 24.4,
+            "unit": "L",
+            "mark": "F",
+            "weight_model": "power",
+            "reference_weight_kg": 80.25,
+            "exponent": 1.49,
+            "iiv": {
+              "value": 14.1,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "V9, and the ONLY weight-scaled parameter on this route: V9 = TVV9*EXP(ETA(10))*((WEIGHT/80.25)**THETA(20)), verbatim from the control stream. RSE 6%; bootstrap 24.2 [21.1-27.0]. IIV CV% = 14.1 [F], shrinkage 7%, RSE 14%, bootstrap 13.7 [10.4-18.3]; omega = 0.1403 [D]. ⚠️ 80.25 kg is the CAPILLARY reference weight and is RETRIEVED from the control stream, not computed — it is exactly the Jones median weight from Table 1. Do NOT use 73.7 (that is the venous Vper reference), do NOT use 75 (a simulation subject in the abstract), do NOT use 68 (Ammon's per-study median, from an individual submodel). ⚠️ Once distribution equilibrates THIS term, not Vcen, dominates the effective volume."
+          },
+          "Km": {
+            "value": 0.0121,
+            "unit": "g/L",
+            "mark": "F",
+            "iiv": {
+              "value": "none-estimated",
+              "unit": "none",
+              "mark": "F"
+            },
+            "note": "KMcap, appearing ONLY in DADT(8) — the capillary chain that KAfasted feeds. RSE 25%; bootstrap 0.0115 [0.0037-0.022]. ⚠️⚠️ THE 7x TRAP: this is 0.0121, NOT the venous 0.0849 — a 7-fold difference INSIDE A SATURABLE MODEL, on the route the app renders most. ⚠️ ADR-0009 section 2.3's h <= c*Km/Vmax precondition must be derived against THIS Km: the smaller Km is the binding one and it demands a ~7x finer step than the venous value would. RES-019 section 7.4; the solver at docs/research/RES_019_eth_band.py runs the capillary chain at h = 0.004 h and is numerically converged (h = 0.004 and h = 0.002 agree to 2 dp at every printed timepoint). ⚠️ Do NOT ship 0.0821 — that is Table 2's literature-FIXED constant from the Hahn individual submodel, within 3% of the venous estimate and easy to confuse with it. IIV: SOURCED NEGATIVE — KMcap = TVKMcap, bare, no eta, and no Km row in Table 4's variability section. Km is ESTIMATED here (it was FIXED under Zekan), so its lack of an omega is a finding, not a design fact."
+          },
+          "F": {
+            "value": 1.0,
+            "unit": "fraction",
+            "mark": "F",
+            "basis": "definitional",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "⚠️⚠️ F ON ORAL FASTED IS 1, NOT 0.944. The control stream assigns F1=THETA(14) (compartment 1, oral fed) and F2=THETA(15) (compartment 2, duodenal) and DEFINES NO F3, so compartment 3 — Jones, oral fasted — takes NONMEM's default F = 1. Jones was an oral-only study with no IV arm, so F was never identifiable there. It carries no eta and NO RSE: it is not a measurement at all but a structural default, which is why it is typed .definitional and not-estimable rather than 'estimated with no variance term'. ⚠️ 0.944 belongs to the FED route (Ammon, n = 12) and applying it here is a value graft across the site boundary."
+          }
+        },
+        "oral_fed": {
+          "Ka": {
+            "value": 1.45,
+            "unit": "h^-1",
+            "mark": "F",
+            "iiv": {
+              "value": 31.9,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "KAfed, feeding DEPOT -> compartment 1 -> DADT(4), the VENOUS chain. RSE 10%; bootstrap 1.44 [1.2-1.77]. IIV CV% = 31.9 [F], shrinkage 0%, RSE 14%, bootstrap 29.8 [19.9-38.7]; omega = 0.3113 [D]."
+          },
+          "Vcen": {
+            "value": 11.1,
+            "unit": "L",
+            "mark": "F",
+            "weight_scaled": false,
+            "iiv": {
+              "value": 57.9,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "V5. RSE 13%; bootstrap 11.1 [8.1-13.6]. IIV CV% = 57.9 [F], shrinkage 6%, RSE 23%, bootstrap 56.1 [33.9-107.3]; omega = 0.5377 [D]. ⚠️ This eta EXISTS and is fully live on the fed route — the capillary chain's absent Vcen eta is a different parameter in a different chain. ⚠️ |dlnC/dlnVcen| is NOT 1: this is a 2-compartment model, Vcen is 11.1 L of a ~39 L distribution volume, and Vper (28.2 L) dominates once distribution equilibrates. See the verdict banner for the finite-difference figures."
+          },
+          "Q": {
+            "value": 96.8,
+            "unit": "L/h",
+            "mark": "F",
+            "weight_scaled": false,
+            "iiv": {
+              "value": 26.4,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "Q2, Qvenous. RSE 7%; bootstrap 96.8 [84.5-110.3]. IIV CV% = 26.4 [F], shrinkage 20%, RSE 28%, bootstrap 25.3 [7.7-40.0]; omega = 0.2596 [D]. ⚠️ The weakest-informed of the six omegas — RSE 28% and a bootstrap CI of 7.7-40.0. Worth a note, not a rejection; shrinkage is still inside the paper's own <30% bar."
+          },
+          "Vper": {
+            "value": 28.2,
+            "unit": "L",
+            "mark": "F",
+            "weight_model": "power",
+            "reference_weight_kg": 73.7,
+            "exponent": 1.49,
+            "iiv": {
+              "value": 17.1,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "V7: V7 = TVV7*EXP(ETA(8))*((WEIGHT/73.7)**THETA(20)), verbatim from the control stream. RSE 4%; bootstrap 28.2 [26.6-29.8]. IIV CV% = 17.1 [F], shrinkage 7%, RSE 16%, bootstrap 16.5 [11.5-22.7]; omega = 0.1698 [D]. 73.7 kg is RETRIEVED from the model code, not reconstructed — the Methods normalise continuous covariates by the median, and 73.7 is presumably the pooled median of the two venous studies, but that inference cannot be verified and is not needed."
+          },
+          "Km": {
+            "value": 0.0849,
+            "unit": "g/L",
+            "mark": "F",
+            "iiv": {
+              "value": "none-estimated",
+              "unit": "none",
+              "mark": "F"
+            },
+            "note": "KMven, appearing ONLY in DADT(4)/DADT(5). RSE 10%; bootstrap 0.0842 [0.069-0.105]. ⚠️ NEVER apply this to a fasted profile — see the capillary Km. ⚠️ Table 2's Hahn submodel carries Km = 0.0821 g/L FIX, a LITERATURE CONSTANT within 3% of this estimate; do not ship it. IIV: SOURCED NEGATIVE — KMven = TVKMven, bare, no eta."
+          },
+          "F": {
+            "value": 0.944,
+            "unit": "fraction",
+            "mark": "F",
+            "basis": "estimated_administered",
+            "iiv": {
+              "value": "none-estimated",
+              "unit": "none",
+              "mark": "F"
+            },
+            "note": "F1 = THETA(14). RSE 1%; bootstrap 0.944 [0.918-0.972]. Identified from Ammon ALONE (n = 12, IV + oral crossover, 0.3 g/kg, FED) — small-n, fed-state, low-dose. ⚠️ THE FED ROUTE ONLY. The fasted route uses F = 1. IIV: sourced negative, no eta on F."
+          }
+        }
+      },
+      "iov": {
+        "Vmax": {
+          "value": 5.5,
+          "unit": "cv-pct-exact-lognormal",
+          "mark": "F",
+          "note": "⚠️ INTEROCCASION variability, NOT IIV, and it must never be folded into the row's between-subject envelope. Table 4 footnote b: estimated for the Ammon study only. Shrinkage 27%, RSE 19%, bootstrap 5.2 [3.2-7.5]; omega = 0.0550 [D]. In the control stream it is the '$OMEGA BLOCK(1) 0.003 ; IOV VM' / '$OMEGA BLOCK(1) SAME' pair — the standard NONMEM idiom for a 1x1 block replicated across occasions, NOT a parameter correlation. Recorded here so it is not misfiled as a seventh IIV term."
+        }
+      },
+      "omega_structure": {
+        "form": "diagonal",
+        "derivation": "measured",
+        "mark": "F",
+        "source": "Supplementary Material section 3, the $OMEGA record of the combined-analysis control stream",
+        "note": "✅ RESOLVED AT SOURCE (RES-019 section 2) — this is NO LONGER a blocker. The earlier note in this row said the propagation was BLOCKED on Büsker's correlation structure being absent from the repo; the supplement was retrieved and the structure is DIAGONAL. Ten IIV terms are declared as ten scalar diagonal elements with no BLOCK(n>1) anywhere, so every off-diagonal is STRUCTURALLY ZERO rather than merely unreported. ⚠️ This is the 'published as diagonal' state, not the 'not reported' state, and only the former licenses an independent draw under D45d — so the Monte Carlo draws one independent eta per parameter per virtual subject, and no corr: map is owed on any parameter above. Two misreadings to avoid: '$OMEGA BLOCK(1) ... SAME' is the IOV idiom (1x1 blocks have no off-diagonals), and '$COVARIANCE' is the standard-error step that produces Table 4's RSE% column, NOT a block OMEGA. ⚠️ Honest caveat: a diagonal OMEGA means the authors did not ESTIMATE a correlation; with n = 72 a block OMEGA may simply not have been identifiable, and the paper does not say whether one was tried. The residual risk is that the band is somewhat WIDER than truth, never narrower — the safe direction for a safety-facing renderer, and it needs no ruling."
+      },
+      "sampling_site": {
+        "oral_fasted": "capillary",
+        "oral_fed": "venous",
+        "mark": "F",
+        "note": "⚠️⚠️ THE TWO COLUMNS ARE ROUTE-KEYED AND MUST NEVER BE MIXED. They are DISJOINT COMPARTMENT CHAINS, one per dosing route, not two views of one model: KAfed/KDUO feed DADT(4) (venous: V5, Q2, V7, KMven); KAfasted feeds DADT(8) (capillary: V8, Q3, V9, KMcap). The paper says so itself — 'All dynamic approaches to fit capillary and venous BAC simultaneously were not supported by the data' — and estimated separate Vcen, Q, Vper and Km per site. ONLY Vmax and the food effect are shared. Pairing Ka,oral,fasted = 3.64 with Vcen,venous = 11.1, Qvenous = 96.8 or Km,venous = 0.0849 is a combination the published model NEVER INTEGRATES — a value graft across the site boundary, structurally the same failure D56.6 bars between Zekan and Büsker. ⚠️ venous and capillary are BLOOD SAMPLING SITES, NOT physiological states, and for oral dosing they are COMPLETELY CONFOUNDED with fed/fasted by study design: Jones is the only oral-fasted study and sampled capillary, Ammon the only oral-fed one and sampled venous, and there is NO oral-fasted venous data anywhere in the pooled set. So 'oral fasted => capillary' is a TRANSCRIPTION RULE — which is exactly why a column must be taken entire — and must never be presented as a physiological finding (RES-019 section 8.2). ⚠️ The model cannot convert between sites; the authors tried and failed. Capillary BAC runs higher during absorption, so a user comparing this curve against a breathalyser or a police blood draw is comparing against a different site — a disclosure item for #26."
+      },
+      "not_shipped": {
+        "intraduodenal_fed": {
+          "Ka": 11.2,
+          "F": 0.982,
+          "site": "venous",
+          "mark": "F",
+          "note": "Recorded for completeness — Büsker also fits an intraduodenal fed route (KDUO, DEPOTduodenal -> compartment 2 -> DADT(4), so it shares the VENOUS disposition set entire). safedose has no duodenal route. Ka RSE 16%, bootstrap 11.4 [6.9-21.0]; F RSE 2%, bootstrap 0.982 [0.951-1.0]; IIV on KDUO is CV% 105.8 (omega 0.8667 [D]), shrinkage 6%. ⚠️ Not a third parameter set to draw from — do not splice its Ka into either shipped route."
+        }
+      },
+      "open_question_for_the_engine_owner": {
+        "status": "unresolved",
+        "owner": "engine",
+        "mark": "-",
+        "question": "Take ONE route's complete set, or model the fed/fasted switch as the paper does — a switch between two disposition chains, not merely a change of Ka and Vmax?",
+        "note": "⚠️ THIS TICKET SURFACES THIS AND DOES NOT DECIDE IT. Three inputs, all from RES-019 section 8.2, none of them a ruling. (1) The envelope cannot discriminate the options — both routes floor across the pharmacodynamically relevant window, so max(propagated, x2) returns the same result either way; any structural case must be made on the MEDIAN curve. (2) Büsker's model has NO CHAIN SWITCH TO IMPLEMENT: the chain is fixed by the depot compartment a dose enters, nothing in the model moves a subject between chains, and nothing could — they are not two physiological states. RES-019 recommends retiring the chain-switch branch as UNIMPLEMENTABLE. (3) Food arriving mid-profile is already expressible today, as a time-varying Vmax multiplier inside one chain, with no structural change. ➡️ So the live question is narrower than it looks: WHICH SAMPLING SITE DOES SAFEDOSE RENDER? RES-019's recommendation (an owner call, not evidence) is to take one route's complete set and record explicitly that the site is a confounded consequence of that choice, not an independent parameter."
+      },
+      "body_profile": {
+        "male": {
+          "equation": "Watson",
+          "inputs": [
+            "age",
+            "height",
+            "weight"
+          ],
+          "mark": "F",
+          "note": "Maskell 2019 PMID 30553124: bias 0.00 L/kg, 95% range ±0.13. Full text retrieved [F] 2026-08-07 (Abertay OA): 236 drinking experiments, 173 male / 63 female; rho 0.70 L/kg men, 0.60 women"
+        },
+        "female": {
+          "equation": "Forrest",
+          "inputs": [
+            "height",
+            "weight"
+          ],
+          "mark": "F",
+          "note": "via BMI; bias -0.01, range ±0.15. ⚠️ QUALIFIED: 'Forrest is best for women' holds on BIAS AND PRECISION ONLY. On Maskell's ±5-15% percentage-agreement metric (Table 2) WATSON LEADS FOR BOTH SEXES (males 51.1-85.8%, females 39.7-82.5%). ADR-0006 selects by sex, so this qualifies a shipped decision — see RES-010 §D4"
+        },
+        "contract_status": {
+          "value": "amendment-owed",
+          "mark": "-",
+          "note": "⚠️ FLAGGED, NOT RESOLVED — out of scope for #73. Watson/Forrest compute a total body water / Vd from anthropometrics, which is how Zekan's PER-KG volumes (Vc 0.28, Vp 0.42, Vtotal 0.7 L/kg) were turned into a person. Büsker has NO per-kg volume: Vcen and Q are absolute and NOT weight-scaled at all, and the only body-weight dependence in the whole model is (WEIGHT/80.25)^1.49 on Vper, which takes body weight directly and does not need a body-water equation. ADR-0002's amendment lists an ADR-0006 AMENDMENT as an owed consequence of this swap and it has not been written, so this block is left in place unchanged rather than deleted or silently retained. ➡️ The owner must rule what body_profile is FOR under Büsker. Do not wire Watson/Forrest into a Büsker solve until ADR-0006 is amended."
+        }
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "SOURCE REPLACED 2026-08-08 — this row now reads Büsker 2023 throughout (D56.6). The state is unchanged and it is unchanged for a stronger reason than before: Büsker fitted SIX between-subject random effects that this row ships (Vmax, food effect, and per route Ka, Q, Vper — plus Vcen on the fed route), against Zekan's single omega_kA whose own SE exceeded it. The envelope is FULLY DETERMINED BY state, so no other envelope is legal. — ✅ THE CORRELATION-STRUCTURE BLOCKER IS CLOSED. The note that stood here said the values were still Zekan's and that the propagation was BLOCKED on Büsker's OMEGA off-diagonals being absent from this repo. Both are now false: the values above are Büsker's, taken wholesale, and the published $OMEGA record is DIAGONAL — see the omega_structure block. Off-diagonals are structurally zero, not unreported, which is the state D45d requires before an independent draw is licensed. — ⚠️⚠️ THE VALUES ARE ROUTE-KEYED. Read parameters.oral_fasted for safedose's principal case and NEVER splice a venous figure into it. Two traps that have already caused wrong work: Km fasted is 0.0121, NOT the venous 0.0849 (7x, in a saturable model), and F fasted is 1, NOT 0.944 (0.944 is the fed route). Vcen,capillary carries NO IIV and that is a SOURCED NEGATIVE, not a gap for the x2 default. — ⚠️ WHAT THE SWAP DID NOT CHANGE: the rendered width. See the verdict banner below — ETHANOL FLOORS ON BOTH ROUTES, settled by solve. The floor status is a COMPUTED PROPERTY OF THE ENGINE (max(propagated, x2) per timepoint, D45a/ADR-0009), never a field of this parameter set; #73 ships the parameters and #74 computes the width. Do not encode a floor status here. — As recorded under Zekan, and kept as record only: that was THE WEAKEST 'sourced' ROW IN THE APP — one omega (omega_kA = 0.091) whose SE (0.12) exceeded the estimate, Vmax with no random effect BY EXPLICIT DESIGN, and Km/Vc/Vp/Vtotal as Table 1 regressor constants that could never carry one. Under D45 that made the band collapse to ZERO WIDTH across the entire descending limb. NONE of that survives the replacement: Büsker estimates Km, has no regressor-constant volumes, and puts live etas on both the absorption and the disposition side. ⚠️ The zero-width reading is RETRACTED WITH THE SET and must not be reinstated. — ⚠️ IOV trap, carried over because it still binds a reader: Zekan's 8 subjects x 3 occasions produced NO IOV term (occasion entered only as a non-significant fixed covariate). Büsker DOES have one — IOV Vmax 5.5 CV%, Ammon only — and it is recorded in the iov: block above, explicitly NOT as a seventh IIV term."
+      }
+    },
+    {
+      "substance": "GHB",
+      "substance_key": "ghb",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "saturable (Michaelis-Menten from the central compartment)",
+      "compartments": 2,
+      "absorption": "first-order",
+      "provenance_tier": "page-fetched popPK",
+      "dose_basis": "grams of sodium oxybate as dosed in the source, MASS basis. ⚠️ Sodium oxybate is the SALT; whether the source's g figures are salt-basis or GHB-base-basis is NOT recorded in this file, and the two differ. Same class as row 15's dose_salt_basis question.",
+      "constraints": [
+        "never_mix_with:adr-0002-nonlinearity-multipliers"
+      ],
+      "source": {
+        "citation": "Chen 2020 · PMID 32216084 · via PMC7485950",
+        "location": "supplementary Table S4 (CTS-13-932-s008.docx), verbatim"
+      },
+      "parameters": {
+        "Vmax": {
+          "value": 1508,
+          "unit": "mg/h",
+          "mark": "F",
+          "iiv": {
+            "value": 37.7,
+            "unit": "undefined-in-source",
+            "mark": "F"
+          },
+          "iov": {
+            "value": 10.2,
+            "unit": "undefined-in-source",
+            "mark": "F"
+          },
+          "note": "IIV 37.7 [F] (BETWEEN-person) and IOV 10.2 [F] (INTER-OCCASION, i.e. WITHIN-person — a different quantity; never sum or substitute them). ⚠️ UNIT CONVENTION UNDEFINED IN SOURCE — see the iiv: block; the '%' is the table's, the meaning is not stated anywhere. bootstrap 1503 (1357–1699) is PRECISION, not spread."
+        },
+        "Km": {
+          "value": 22.0,
+          "unit": "mg/L",
+          "mark": "F",
+          "iiv": {
+            "value": 41.4,
+            "unit": "undefined-in-source",
+            "mark": "F"
+          },
+          "iov": {
+            "value": 24.5,
+            "unit": "undefined-in-source",
+            "mark": "F"
+          },
+          "note": "IIV 41.4 [F] (between-person), IOV 24.5 [F] (within-person, inter-occasion). ⚠️ Unit convention undefined in source. bootstrap 22.0 (17.74–26.78) is PRECISION, not spread."
+        },
+        "Vc": {
+          "value": 29.5,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": 11.8,
+            "unit": "undefined-in-source",
+            "mark": "F"
+          },
+          "note": "IIV 11.8 [F] (between-person); no IOV — the only two IOV entries in the whole table are Vmax and Km. ⚠️ Unit convention undefined in source. bootstrap 29.4 (28.35–30.51) is PRECISION, not spread."
+        },
+        "Vp": {
+          "value": 5.33,
+          "unit": "L",
+          "mark": "D",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "= (K23/K32) × Vc = (0.0968/0.536) × 29.5"
+        },
+        "ka": {
+          "value": 4.12,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 47.2,
+            "unit": "undefined-in-source",
+            "mark": "F"
+          },
+          "note": "IIV 47.2 [F] (between-person) — the LARGEST term on the row; no IOV. ⚠️ Unit convention undefined in source. bootstrap 4.08 (3.57–4.76) is PRECISION, not spread."
+        },
+        "K23": {
+          "value": 0.0968,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "⚠️ SOURCED NEGATIVE — Table S4 reads NA in both the IIV and IOV cells. The source built the model, looked, and fitted no random effect."
+        },
+        "K32": {
+          "value": 0.536,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "⚠️ SOURCED NEGATIVE — Table S4 reads NA in both the IIV and IOV cells."
+        },
+        "Q": {
+          "value": null,
+          "mark": "-",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "ABSENT, not zero — not reported; the source publishes only the micro-rate constants K23/K32. mark '-' because there is no value to grade."
+        },
+        "F": {
+          "value": 1.0,
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "FIXED in the model, so no random effect is estimable; Table S4 reads NA in both the IIV and IOV cells."
+        }
+      },
+      "covariates": {
+        "food_on_ka": {
+          "value": -0.681,
+          "mark": "F",
+          "note": "bootstrap -0.682 (-0.741, -0.61)"
+        },
+        "allometric_exp_on_Vc": {
+          "value": 0.65,
+          "mark": "F",
+          "note": "NOT the standard 1.0 — bootstrap 0.649 (0.506–0.812)"
+        },
+        "allometric_exp_on_Vmax": {
+          "value": 0.633,
+          "mark": "F",
+          "note": "NOT the standard 0.75 — bootstrap 0.619 (0.434–0.801)"
+        },
+        "diurnal_on_Vmax": {
+          "value": -0.177,
+          "mark": "F",
+          "note": "bootstrap -0.177 (-0.2438, -0.1106)"
+        }
+      },
+      "reference_weight": {
+        "value": 70,
+        "unit": "kg",
+        "mark": "-",
+        "assumed": true,
+        "note": "⚠️ UNCONFIRMED at source — see caveat. D56 ruled it a STATED BOUNDED ASSUMPTION rather than a retrieved value: 70 vs 72.1 kg is 1.9% against a 37.7% IIV, so it stays and is flagged. mark '-' because no provenance grade applies to an assumption."
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "Four fitted between-subject random effects (Vmax 37.7, Km 41.4, Vc 11.8, ka 47.2), ALL VERIFIED VERBATIM against supplementary Table S4, plus sourced negatives (NA in both columns) on Vp, K23, K32, F and every covariate row. Methods confirms the IOV split: 'Interoccasion variability was included on Vmax and Km.' NO IIV WAS DROPPED AND NO IIV/IOV SWAP OCCURRED — the only two IOV entries in the entire table are Vmax 10.2 and Km 24.5, matching the record. — ⚠️⚠️ THE UNIT CONVENTION IS UNDEFINED IN THE SOURCE, and this is the one row where the file cannot name it. The Table S4 header is a bare 'IIV'; the footnote defines only the acronym — no formula, no '%CV', no omega. All 8 supplementary files and the full JATS text were read: there is NO random-effects equation anywhere, and the table's citations resolve to software/method papers (Beal, Xpose, PsN), not to a prior model paper. PRACTICAL MAGNITUDE: at these values the omega-vs-%CV readings differ <7% relative (47.2 -> omega 0.472 -> exact CV 50.0% [D]), and an omega^2-as-percent reading is implausible alongside the NA pattern. So the convention is undocumented but the spread is not in serious doubt — which is why the figures ship without a named unit and WITH this warning, rather than being guessed into one. — ⚠️ SHRINKAGE IS REPORTED BUT NOT ATTRIBUTABLE: 'Eta shrinkage values were 5.86%, 14.97%, 55.51%, 52.06%, 71.63%, 71.67%, 17.63%, and 25.34%.' Eight unlabelled values; the paper never maps them to parameters. FOUR EXCEED 50%. Do not assign them to parameters — but do not ignore them either: with four eta shrinkages above 50%, some of these IIVs are poorly informed by the data. — ⚠️ Spread across the four: 11.8 to 47.2, a 4.0x range. NONE OF THEM DRAWS THE ENVELOPE ALONE — RULED D45: all four compose, propagated per timepoint and floored at x2 (D45a/D45e); see the section '`envelope: sourced` is computed, not read'. ⚠️ The spread above is EVIDENCE, not a width, and it is on this row's undefined-in-source convention — check D60 before propagating it. Cohort is 174 subjects, adult-dominated (145 adults, 91.2% of observations) but pooled with 11 children and 18 adolescents; this qualifies the IIV far less than the allometric paediatric-extrapolation concern already recorded against this row. ⚠️ D44 disposition: this row draws its SOURCED envelope PLUS one qualitative sentence naming the direction of the clearance doubt — an envelope is symmetric and cannot state a one-sided bias on its own. See the caveats."
+      }
+    },
+    {
+      "substance": "d-amphetamine",
+      "substance_key": "d-amphetamine",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "compartments": 1,
+      "absorption": "first-order, NO lag term",
+      "provenance_tier": "page-fetched popPK",
+      "dose_basis": "administered mg d-amphetamine, MASS basis, immediate-release. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "source": {
+        "citation": "Roberts JK, Cook SF, Stockmann C, Rollins DE, Wilkins DG, Sherwin CMT. Clin Drug Investig 2015;35(10):633–643",
+        "ids": "PMID 26329917 · PMCID PMC5572767 · doi 10.1007/s40261-015-0323-5",
+        "note": "RES-005 files this under 'Kanamori'. The author line is ROBERTS. PMID and DOI are correct."
+      },
+      "reference_weight": {
+        "value": 78.8,
+        "unit": "kg",
+        "mark": "F"
+      },
+      "parameters": {
+        "ka": {
+          "value": 0.527,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.0106,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "95% CI 0.467–0.586 — Table 3. THAT CI IS PRECISION, NOT SPREAD. BSV: omega^2 = 0.0106 [F] (Table 3, the parameter is labelled K12), a LOG-SCALE VARIANCE — Methods §2.5: 'BSV was assumed to be log-normally distributed according to an exponential equation... eta represents the normally-distributed between-subject random effect with a mean of zero and a variance of omega^2.' The paper NEVER prints a %CV and states no conversion. Exact lognormal CV = 10.3 %CV [D]. ⚠️ Its asymptotic 95% CI SPANS ZERO, and its bootstrap (0.0304) is ~3x the point estimate."
+        },
+        "V_F": {
+          "value": 377,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "95% CI 326–428 — Table 2. THAT CI IS PRECISION, NOT SPREAD. ⚠️⚠️ THIS PARAMETER HAS NO BSV IN THE SHIPPED MODEL: Table 3 lists it as '377 (fixed)' with no omega^2 row at all. The only V/F omega^2 in the paper is TABLE 2's 0.0407 — a DIFFERENT (plasma-only) fit whose CL/F is 28.3 L/h, not the 28.7 shipped here. Taking it would be A CROSS-MODEL SPLICE and it is NOT recorded as this row's BSV. Its CI also spans zero. See the splice caveat below."
+        },
+        "CL_F": {
+          "value": 28.7,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": 0.0212,
+            "unit": "omega2",
+            "mark": "F"
+          },
+          "note": "95% CI 27.1–30.3 — Table 3. THAT CI IS PRECISION, NOT SPREAD. BSV: omega^2 = 0.0212 [F] (Table 3, log-scale variance; bootstrap 0.0209). Exact lognormal CV = 14.6 %CV [D]. ⚠️ THE ONLY omega^2 IN THE PAPER WHOSE 95% CI EXCLUDES ZERO (0.00487–0.0375) — i.e. the only variability term on this row that is clearly distinguishable from none."
+        },
+        "ke": {
+          "value": 0.0761,
+          "unit": "h^-1",
+          "mark": "D",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "= CL/F ÷ V/F = 28.7/377"
+        },
+        "t_half": {
+          "value": 9.1,
+          "unit": "h",
+          "mark": "D",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "= ln2/ke"
+        },
+        "tmax": {
+          "value": 4.3,
+          "unit": "h",
+          "mark": "D",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "= ln(ka/ke)/(ka-ke)"
+        },
+        "F": {
+          "value": null,
+          "mark": "-",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "not estimable — oral-only study; every volume and clearance is /F"
+        }
+      },
+      "allometry": {
+        "use": {
+          "CL": 0.75,
+          "V": 1.0,
+          "mark": "D",
+          "note": "PLAIN allometry — the more robust substitute; see caveat"
+        }
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "Two fitted between-subject random effects from Table 3, the final linked plasma+hair model: K12 (= ka) omega^2 0.0106 and CL/F omega^2 0.0212. UNIT IS omega^2, A LOG-SCALE VARIANCE, stated in Methods §2.5; the paper prints no %CV anywhere, so every percentage on this row is a [D] transform. — ⚠️ TWO CAVEATS THAT BOTH CUT AGAINST TREATING THIS AS A CONFIDENT ENVELOPE. (1) V/F HAS NO BSV IN THE SHIPPED MODEL — Table 3 fixes it. Its only omega^2 (0.0407) belongs to Table 2's plasma-only fit, whose CL/F is 28.3 not 28.7, so importing it splices two models. It is recorded on the parameter and deliberately NOT adopted. (2) THREE OF THE FIVE omega^2 IN THE PAPER HAVE ASYMPTOTIC 95% CIs SPANNING ZERO (K12 in both tables, V1/F in Table 2); only Table 3's CL/F excludes zero, and Table 3's K12 bootstrap is ~3x its point estimate. — The hair-compartment concern does NOT bite: no omega^2 exists for K23 or V2/F, so BSV is estimated only on plasma disposition. No shrinkage is reported. ⚠️ NO omega draws the envelope — RULED D45: every published term composes, propagated per timepoint and floored at x2 (D45a/D45e); see the section '`envelope: sourced` is computed, not read'."
+      }
+    },
+    {
+      "substance": "alprazolam",
+      "substance_key": "alprazolam",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "compartments": 1,
+      "absorption": "first-order",
+      "provenance_tier": "label-grade with numerically solved ka",
+      "dose_basis": "administered mg alprazolam, MASS basis, immediate-release. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "source": {
+        "citation": "XANAX US PI, Pfizer rev. 2023, FDA NDA 018276 s059, §12.3",
+        "fetched_from": "accessdata.fda.gov"
+      },
+      "parameters": {
+        "F": {
+          "value": 0.9,
+          "mark": "F",
+          "note": "§12.3 — XR absolute F ≈ 90%, IR relative ≈ 100%"
+        },
+        "tmax": {
+          "value": 1.5,
+          "unit": "h",
+          "mark": "F",
+          "note": "§12.3 Absorption, range 1–2 h"
+        },
+        "t_half": {
+          "value": 11.2,
+          "unit": "h",
+          "mark": "F",
+          "note": "§12.3 Elimination, range 6.3–26.9"
+        },
+        "ke": {
+          "value": 0.0619,
+          "unit": "h^-1",
+          "mark": "D",
+          "note": "= ln2 / 11.2"
+        },
+        "CL_F": {
+          "value": 3.78,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": 40,
+            "unit": "undefined-in-source",
+            "mark": "F"
+          },
+          "note": "IIV 40 [F] — DeVane 1993 Part IV, PMID 8491063, Clin Pharmacol Ther 53(5):521-528, verbatim from the abstract: 'Interindividual variability in alprazolam clearance was relatively small (40%) after adjustment for significant patient covariates.' n = 94 psychiatric inpatients, mean age 48 +/- 13 y, TWO samples per subject (sparse). ⚠️⚠️ THE 40 IS RESIDUAL, NOT TOTAL — it is what is LEFT after sex (+59% on CL in women), age over 60 (-23%) and multiple organ disease (-26%) were removed as covariates. SafeDose models NONE of those, so THE TOTAL BETWEEN-PERSON SPREAD A USER FACES IS STRICTLY WIDER THAN 40. That is understatement of spread — the dangerous direction, and the exact failure D40 exists to prevent. ⚠️ Convention UNDECLARED in the accessible source (full text closed), hence unit undefined-in-source, the same token GHB carries. Bounded tighter than GHB's: omega in [0.385, 0.400], because the omega-squared-as-percent reading is excluded by the series' own CV language (Grasela 1986, PMID 3709024) — CROSS-PAPER INFERENCE, NOT PROVENANCE, and not sufficient to record the convention as declared. No RSE, no shrinkage published. ⚠️ Do NOT splice Klein 2026 (PMID 41133403) CL/F 58.6% into this row — it is INHALED and explicitly NOT PORTABLE to oral. Source upgrade owed: DeVane 1993 full text. ||| @70 kg; 0.90 ± 0.21 mL/min/kg — carbamazepine study CONTROL arm, 0.8 mg single oral. ⚠️ THE ± CARRIES NO STATED CONVENTION AND MUST NOT BE UPGRADED TO AN SD. The full SPL was grepped for 'standard deviation', 'standard error', 'SD' and 'SE': ZERO HITS. An unlabelled ± sitting beside a point estimate is the one thing in this row a mechanical harvester would read as between-subject spread, and there is no basis for that read. Flagged by the 2026-08-08 RSE-in-a-variability-slot sweep."
+        },
+        "V_F": {
+          "value": 61,
+          "unit": "L",
+          "mark": "D",
+          "note": "= (CL/F)/ke = 3.78/0.0619"
+        },
+        "KA": {
+          "value": 2.54,
+          "unit": "h^-1",
+          "mark": "D",
+          "note": "solve tmax = ln(ka/ke)/(ka-ke); range 1.73–4.30 for tmax 2.0–1.0 h"
+        },
+        "ALAG1": {
+          "value": null,
+          "mark": "S",
+          "note": "not quantified; significant in Hossain 1997's abstract. ⚠️ CORRECTED 2026-08-08: Hossain is NOT the only popPK model — DeVane 1993 (PMID 8491063) is a second, oral, open-abstract one. See the iiv: block."
+        }
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "⚠️ CORRECTED 2026-08-08 — THIS ROW WAS not-investigated / x2 AND THAT IS NOW WRONG. RES-018 (commit e0dbd09, confirmed independently at primary source by docs/AUDIT-2026-08-08-four-commits-and-res-018.md) found DeVane 1993, PMID 8491063 — a SECOND, ORAL alprazolam NLME model whose abstract quotes an IIV outright and is OPEN. The row is sourced on CL_F. The superseded note argued that not-investigated was a forced fit because Hossain 1997 was the only model and was paywalled and unread, and that ABSTRACT SILENCE IS NOT MODEL ABSENCE. That reasoning was sound and is simply no longer the situation: a reachable model exists and it quotes a figure. — ⚠️ ENCODING MATCHED TO GHB, NOT REASONED OUT FRESH. GHB ships the sourced-measured state with a sourced envelope, unit undefined-in-source, and a WIDER convention ambiguity than this row's omega in [0.385, 0.400]. This row is the narrower case of an already-accepted precedent. The envelope field is derived from state, not chosen (D45a/D48). — ⚠️ ONE ASYMMETRY THIS ROW HAS AND THE OTHER sourced-measured ROWS DO NOT — DO NOT LOSE IT. Every other sourced-measured row's silent parameters are SOURCED NEGATIVES: the source looked and estimated none. HERE V AND ka ARE SIMPLY UNREAD. DeVane's full text is closed and the abstract names an IIV only for clearance. So V and ka carry NO typed iiv: key at all — deliberately, because none of the shipped vocabulary is true of them. none-estimated would assert the model estimated no random effect on them, which NOBODY HAS CHECKED; not-estimable would assert no omega can exist, which is false; a null value is forbidden outright (RES-017 §2 — a null reads as a measurement of ZERO to anything mechanical). They draw the x2 default today under D45a's floor, which is the honest outcome. NEXT CANDIDATE FOR BOTH: DeVane 1993 FULL TEXT, PMID 8491063. — ⚠️ THE SIXTH-STATE PROPOSAL, STATED PRECISELY BECAUSE THE LOOSE VERSION IS DANGEROUS. RES-017 §3.0 proposed 'unreachable' as an ADDITIONAL state whose sole justification was that alprazolam would be its ONLY member. That is now false, so THE PROPOSAL IS MOOT AT ROW LEVEL. ⚠️⚠️ IT WAS A PROPOSED SIXTH STATE, NOT 'the fifth state'. ADR-0010 §5 RATIFIES EXACTLY FIVE (sourced-measured, derived-estimated-here, sourced-none-estimated, sourced-not-as-parameter-iiv, not-investigated). A schema pass reading 'the fifth state is mooted' would DELETE ONE OF THE FIVE THAT WERE ACTUALLY RATIFIED. ➡️ A NARROWER AND DIFFERENT GAP SURVIVES AT PARAMETER LEVEL — V and ka above — and RES-018 §5.2's 'source-inaccessible' addresses THAT, applying to a parameter inside a SOURCED row rather than to a whole unsourced row. THAT IS AN OWNER CALL FOR #12, NOT A RESEARCH LANDING, and this file takes the no-enum-change path meanwhile. Adding any enum value here would convert a proposal into the engine contract by fiat. — RETRIEVAL RECORD, KEPT BECAUSE THE NEGATIVES ARE STILL LOAD-BEARING. Hossain 1997, PMID 9098872, remains UNREAD (Springer paywall, no PMC, no OA copy) — not refuted, just no longer the only model. Its abstract quotes no IIV and discusses INTEROCCASION variability, which is not IIV. ⚠️ CORRECTED 2026-08-08: Antal EJ, Grasela TH Jr, Smith RB 1989, PMID 2684474, was previously described here as a second alprazolam popPK and a named next candidate. THAT IS WRONG — it is Part III of a methodology series (RES-018 §3.3). The free regulatory channel is CHECKED AND CLOSED: FDA NDA 21-434 (Xanax XR) Clinical Pharmacology review summarises Hossain (n = 17, only smoking retained) but REPRODUCES NO OMEGA, and the IR NDA 018276 (1981) is not on accessdata. — ⚠️ COHORT CAVEAT: psychiatric inpatients, mean age 48 +/- 13 y — not the adult recreational cohort SafeDose renders for. And TWO samples per subject: sparse designs inform omegas weakly and typically SHRINK them, with no published shrinkage to check against. Part I of the same series warns in its own abstract that its variance estimates were distorted by the sampling scheme. — DESCRIPTIVE SPREAD, LABELLED AS SUCH AND NOT AN IIV: label t-half 11.2 h with RANGE 6.3-26.9 h [F], verified verbatim in the SPL §12.3. Explicitly-SD-labelled IR spread exists in the FDA 21-434 review under headers reading 'Mean (1 standard deviation)': Table 18 (n = 20, IR 1.5 mg QID) CL/F 1.11 (0.345) mL/min/kg, t-half 12.5 (4.03) h; Table 24 (Day 7, n = 17) CL/F 1.04 (0.331), t-half 13.34 (3.69). THESE ARE BETWEEN-SUBJECT SDs IN AN NCA STUDY, NOT MODEL IIV — their type is at least explicitly stated, unlike the label's bare ± on CL_F above. ⚠️ That PDF is OCR'd and its row labels carry noise; verify before any use. ⚠️ CORRECTED 2026-08-08: this closed with 'Under D40 this row takes the x2 default and its derivation is ASSUMED.' THAT IS NO LONGER TRUE OF THE ROW — CL_F is sourced-measured off DeVane 1993. V and ka still draw x2 under D45a's floor, and the DESCRIPTIVE figures above remain descriptive and are still NOT an IIV."
+      }
+    },
+    {
+      "substance": "lorazepam",
+      "substance_key": "lorazepam",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "compartments": 1,
+      "absorption": "first-order, no lag",
+      "provenance_tier": "label-grade with numerically solved ka",
+      "dose_basis": "administered mg lorazepam, MASS basis. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "source": {
+        "citation": "ANI/Ativan SPL, CLINICAL PHARMACOLOGY ¶1 (unless marked otherwise)"
+      },
+      "reference_weight": {
+        "value": 70,
+        "unit": "kg",
+        "mark": "-",
+        "assumed": true,
+        "note": "⚠️ ASSUMED, not stated — the SPL prints no normalisation weight. Same class as GHB's UNCONFIRMED 70 kg; recorded so the assumption is visible rather than inherited."
+      },
+      "parameters": {
+        "F": {
+          "value": 0.9,
+          "mark": "F",
+          "note": "SPL"
+        },
+        "tmax": {
+          "value": 2,
+          "unit": "h",
+          "mark": "F",
+          "note": "SPL"
+        },
+        "t_half": {
+          "value": 12,
+          "unit": "h",
+          "mark": "F",
+          "note": "SPL"
+        },
+        "ke": {
+          "value": 0.0578,
+          "unit": "h^-1",
+          "mark": "D",
+          "note": "= ln2 / 12"
+        },
+        "KA": {
+          "value": 1.77,
+          "unit": "h^-1",
+          "mark": "D",
+          "note": "solve tmax = ln(ka/ke)/(ka-ke) with tmax 2 h and t½ 12 h, both [F]"
+        },
+        "ALAG1": {
+          "value": 0,
+          "unit": "h",
+          "mark": "D",
+          "note": "no lag reported for the oral route in any source"
+        },
+        "CL_F": {
+          "value": 5.88,
+          "unit": "L/h",
+          "mark": "S",
+          "note": "0.084 L/h/kg — Friedman 1991, PMID 1881994, ABSTRACT, 2 mg oral, n=24"
+        },
+        "V_F": {
+          "value": 102,
+          "unit": "L",
+          "mark": "D",
+          "note": "= (CL/F)/ke = 5.88/0.0578; 1.45 L/kg"
+        }
+      },
+      "iiv": {
+        "state": "not-investigated",
+        "envelope": "0.5x-2.0x",
+        "mark": "-",
+        "note": "⚠️ THE WORST-OFF ROW IN THE APP: ZERO VARIABILITY SIGNAL OF ANY KIND — model or descriptive — AND NO NAMED SUCCESSOR. No adult oral lorazepam popPK exists (a genuine ABSENCE, not an access failure: three Europe PMC query forms plus a PBPK query enumerated the indexed corpus). Every popPK in it is IV, critical-care or paediatric, so no omega can exist for this route. — Two confirmations run 2026-08-08 (RES-017 §4.12), both negative. (a) Friedman 1991's abstract — the source of CL_F above — reports MEANS ONLY: n = 24, t-half 12.4 h, oral clearance 1.40 mL/min/kg (reproducing the shipped 5.88 L/h exactly), NO SD, NO CV, NO DISPERSION OF ANY KIND. (b) One unfiltered search surfaced PMC1884441, a real NONMEM 2-compartment lorazepam model — but IV CONTINUOUS INFUSION IN MECHANICALLY VENTILATED ICU PATIENTS, precisely the class already characterised, and its abstract reports only a 15% PROPORTIONAL RESIDUAL error, which is assay plus model misfit, not IIV. Nothing published since 2021 that the earlier sweep missed. THE SPL GIVES POINT ESTIMATES ONLY — no range, no SD, no CV. ⚠️ MORE SEARCHING WILL NOT RESOLVE THIS ROW. — ➡️ ONE RULING WOULD: may an IV CL omega transfer to an oral row with F handled separately? PMC1884441 is the concrete candidate if the answer is yes. That is a MODELLING call for #12, not a retrieval task. Under D40 this row takes the x2 default and its derivation is ASSUMED."
+      }
+    },
+    {
+      "substance": "diazepam",
+      "substance_key": "diazepam",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "arms": 2,
+      "provenance_tier": "abstract-grade [S] metabolite arm stitched to a page-fetched [F] parent from a DIFFERENT publication — the only row on the ship list of this tier",
+      "scope": "single dose",
+      "dose_basis": "administered mg diazepam, MASS basis. ⚠️ The dose enters the PARENT arm only; the nordazepam arm is fed by metabolic conversion, never by a dose entry. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "constraints": [
+        "never_multiply_by_dose:metabolite",
+        "never_mix_with:published-KA"
+      ],
+      "parent": {
+        "entity": "diazepam",
+        "compartments": 2,
+        "absorption": "first-order, with lag",
+        "source": {
+          "citation": "PMC12354069",
+          "location": "Table 3"
+        },
+        "parameters": {
+          "Vc_F": {
+            "value": 58.2,
+            "unit": "L",
+            "mark": "F",
+            "iiv": {
+              "value": 214.1,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "IIV = 214.1 %CV [F] (RSE 12, shrinkage 25%) — Table 3's 'Inter-Individual Variabilities [Shrinkage %]' block, Combined column. UNIT IS THE EXACT LOGNORMAL %CV, footnote-defined as sqrt(exp(omega^2)-1) x 100 (recovered from raw-HTML MathML the markdown scrape had silently truncated). ⚠️ 214.1 %CV IS GENUINELY ENORMOUS AND IS NOT A TYPO — the POP01-only column reads 222 and the original Ku model 165. Read it with the cohort caveat below; an IIV estimated across obese and critically ill CHILDREN is not adult recreational between-person spread."
+          },
+          "Q_F": {
+            "value": 17.4,
+            "unit": "L/h",
+            "mark": "F",
+            "iiv": {
+              "value": "none-estimated",
+              "unit": "none",
+              "mark": "F"
+            },
+            "note": "⚠️ SOURCED NEGATIVE — no random effect BY MODEL STRUCTURE. Table 3's own equations put e^ETA on only CL and Vc. Evidence about the model, not a gap in our search."
+          },
+          "Vp_F": {
+            "value": 51.8,
+            "unit": "L",
+            "mark": "F",
+            "iiv": {
+              "value": "none-estimated",
+              "unit": "none",
+              "mark": "F"
+            },
+            "note": "⚠️ SOURCED NEGATIVE — no random effect BY MODEL STRUCTURE. Same as Q_F."
+          },
+          "F": {
+            "value": 1.0,
+            "mark": "F",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "FIXED in the model, not estimated"
+          },
+          "ALAG1": {
+            "value": 0.25,
+            "unit": "h",
+            "mark": "F",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "fasting; 0.75 h fed — DailyMed SPL"
+          },
+          "KA": {
+            "value": 1.89,
+            "unit": "h^-1",
+            "mark": "D",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "SOLVED — see the trap below. Range 1.48–2.56 for tmax 1.5–1.0 h"
+          },
+          "CL_F": {
+            "value": [
+              1.5,
+              2.3
+            ],
+            "unit": "L/h",
+            "mark": "F/S",
+            "iiv": {
+              "value": 59.8,
+              "unit": "cv-pct-exact-lognormal",
+              "mark": "F"
+            },
+            "note": "DELIBERATELY UNRESOLVED RANGE — do not pick a point. See below. ⚠️ THAT RANGE IS A SOURCE DISAGREEMENT, NOT A VARIABILITY FIGURE; do not read it as spread. IIV = 59.8 %CV [F] (RSE 16, SHRINKAGE 39%) — Table 3, Combined column, exact lognormal convention. ⚠️ 39% SHRINKAGE IS PAST THE CONVENTIONAL ~30% RELIABILITY THRESHOLD, so this omega is only moderately informed by the data. ⚠️ ONLY Vc IS TRULY COLUMN-MATCHED to its shipped point estimate. This omega is Table 3's while the shipped CL_F is the source-disagreement RANGE above, so the match is weaker here than on Vc — still not d-amphetamine's cross-MODEL splice, but not a clean pairing either. Supplementary Tables S8/S9 hold bootstrap CIs on these IIVs; not fetched, and they would be precision, not spread."
+          }
+        },
+        "CL_F_candidates": [
+          {
+            "value": 1.68,
+            "unit": "L/h",
+            "mark": "S",
+            "source": "Greenblatt 1988 adult IV, same subjects",
+            "bias": "cohort mean age 62 y — age-depressed",
+            "agrees_with_label": true
+          },
+          {
+            "value": 2.29,
+            "unit": "L/h",
+            "mark": "F",
+            "source": "PMC12354069 Table 3, published model value",
+            "bias": "paediatric-derived; ~30% above the label's adult range",
+            "agrees_with_label": false
+          }
+        ],
+        "cohort_lock": "fm and CL_m are from the same Greenblatt cohort as 1.68; pairing them with 2.29 mixes cohorts and inflates the AUC-inf ratio from 1.21 to 1.64",
+        "allometry": {
+          "CL": 0.75,
+          "V": 1.0,
+          "mark": "F"
+        },
+        "iiv": {
+          "state": "sourced-measured",
+          "envelope": "sourced",
+          "mark": "F",
+          "note": "PARENT ARM ONLY — the metabolite arm has its own block below and a different answer. Two fitted between-subject random effects, CL 59.8 %CV [shrinkage 39%] and Vc 214.1 %CV [shrinkage 25%], plus two SOURCED NEGATIVES (Q, Vp) that are negatives BY MODEL STRUCTURE: Table 3's equations put e^ETA on only CL and Vc. UNIT IS THE EXACT LOGNORMAL %CV, footnote-defined as sqrt(exp(omega^2)-1) x 100 — one of only three rows in this file whose source states its convention explicitly. — ⚠️⚠️ THE COHORT IS ENTIRELY PAEDIATRIC and this is the dominant caveat on the figures: 61 children aged 2.5-20.6 y from POP01 (a large fraction with obesity, majority oral), joined to a status-epilepticus IV cohort. The paper says so itself: 'The introduction of POP01 data increased the estimated IIV for both clearance and central volume of distribution... suggesting that the real-world data may be the source of additional PK variability.' AN IIV ESTIMATED ACROSS OBESE AND CRITICALLY ILL CHILDREN IS NOT ADULT RECREATIONAL BETWEEN-PERSON SPREAD, and the 214.1 almost certainly reflects that. ⚠️ Spread across the two is 59.8 to 214.1, a 3.6x range; NEITHER draws the envelope on its own — RULED D45: both compose, propagated per timepoint and floored at x2 (D45a/D45e); see the section '`envelope: sourced` is computed, not read'. ⚠️ D45f names THIS row as the system's one remaining way to mislead: the 214.1 is a paediatric / critically-ill artefact, so the propagated band is artefactually WIDE. That is a copy defect, not a safety defect — the caveat below must travel with the band."
+        }
+      },
+      "metabolite": {
+        "entity": "nordazepam (desmethyldiazepam)",
+        "compartments": 1,
+        "source": {
+          "citation": "Greenblatt 1988 · PMID 2906643",
+          "location": "abstract only — all values [S]"
+        },
+        "parameters": {
+          "fm": {
+            "value": 0.53,
+            "mark": "S",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "'extent of conversion of DZ to systemic DMDZ averaged 53%', area analysis, n=11"
+          },
+          "Vd_m": {
+            "value": 90,
+            "unit": "L",
+            "mark": "S",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": ""
+          },
+          "CL_m": {
+            "value": 0.738,
+            "unit": "L/h",
+            "mark": "S",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "12.3 mL/min"
+          },
+          "ke_m": {
+            "value": 0.0082,
+            "unit": "h^-1",
+            "mark": "D",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "= CL_m / Vd_m = 0.738/90"
+          },
+          "t_half_m": {
+            "value": 93,
+            "unit": "h",
+            "mark": "S",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": ""
+          },
+          "F_m": {
+            "value": 1.0,
+            "mark": "S",
+            "iiv": {
+              "value": "not-estimable",
+              "unit": "none",
+              "mark": "-"
+            },
+            "note": "oral"
+          }
+        },
+        "iiv": {
+          "state": "not-investigated",
+          "envelope": "0.5x-2.0x",
+          "mark": "-",
+          "note": "⚠️ METABOLITE ARM ONLY — the parent arm above is sourced-measured. These two arms have DIFFERENT ANSWERS and must never be collapsed into one row-level statement. — Greenblatt 1988 (PMID 2906643) IS NOT A popPK PAPER and is ABSTRACT-ONLY. It reports means and correlations: Vd 90 L, t-half 93 h, CL 12.3 mL/min, and Vd correlates with body weight r = .73. NO VARIABILITY FIGURE OF ANY KIND — no omega, no SD, no CV, no range. An abstract-grade non-population source structurally cannot yield an omega, so re-reading it can never close this; only a different publication would. — ⚠️ That r = .73 is a CORRELATION COEFFICIENT, not variability. Do not read it as spread. Under D40 this arm takes the x2 default and its derivation is ASSUMED."
+        }
+      }
+    },
+    {
+      "substance": "ketamine",
+      "substance_key": "ketamine",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "enantiomer": "racemic",
+      "routes": [
+        "subcutaneous",
+        "intramuscular"
+      ],
+      "model_family": "first-order compartmental",
+      "compartments": 2,
+      "absorption": "first-order, no lag",
+      "provenance_tier": "page-fetched popPK",
+      "dose_basis": "administered mg RACEMIC ketamine, MASS basis. ⚠️ NOT esketamine — a different molecule, never relabel. The source's arms are 0.1-0.5 mg/kg single doses. ⚠️ Salt-vs-base basis is NOT recorded in this file; row 15 is the only row that models that axis, in its own dose_salt_basis key.",
+      "constraints": [],
+      "source": {
+        "citation": "Abuhelwa 2022 · PMID 35560226 · PMC9540482 · doi 10.1002/cpt.2640",
+        "location": "Table 2",
+        "cohort": "n = 21 adults, treatment-refractory depression, 0.1–0.5 mg/kg single doses"
+      },
+      "parameters": {
+        "CL": {
+          "value": 69.6,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": 18.5,
+            "unit": "cv-pct-exact-lognormal",
+            "mark": "F"
+          },
+          "note": "%RSE 10.5 (PRECISION on the fixed effect — NOT variability). BSV = 18.5 %CV [F], the source's own exact-lognormal convention. Shrinkage 9.7."
+        },
+        "V1": {
+          "value": 79.3,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": 46.8,
+            "unit": "cv-pct-exact-lognormal",
+            "mark": "F"
+          },
+          "note": "%RSE 18.7 (PRECISION). BSV = 46.8 %CV [F]. Shrinkage 7.1."
+        },
+        "Q": {
+          "value": 121,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "%RSE 14.3 (PRECISION). ⚠️ SOURCED NEGATIVE, VERIFIED MODEL STRUCTURE — NOT A TRANSCRIPTION DROP. Results states verbatim: 'The population parameter variability (PPV) was only supported on the CL, V1, and V2 of ketamine and CL/fm and V1/fm of norketamine.' Five parameters, matching Table 2's five populated BSV cells exactly. ⚠️ THE 14.3 IS THE ONLY DISPERSION NUMBER ON THIS PARAMETER — do not let it be harvested as spread."
+        },
+        "V2": {
+          "value": 87.4,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": 42.7,
+            "unit": "cv-pct-exact-lognormal",
+            "mark": "F"
+          },
+          "note": "%RSE 14.8 (PRECISION). BSV = 42.7 %CV [F]. Shrinkage 22.2."
+        },
+        "KA": {
+          "value": 6.53,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": "none-estimated",
+            "unit": "none",
+            "mark": "F"
+          },
+          "note": "s.c./i.m. ONLY — common estimate; absorption t-half 6.4 min. %RSE 19.1 (PRECISION). ⚠️ SOURCED NEGATIVE, VERIFIED — no random effect, per the PPV sentence quoted on Q. ⚠️ AND IT IS POOLED ACROSS ROUTES, NOT ROUTE-SPECIFIC: 'estimation of a common Ka did not worsen the model fit (dOBJ < 2)'."
+        },
+        "F": {
+          "value": 0.644,
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "s.c./i.m. ONLY — common estimate, %RSE 11.5 (PRECISION, not variability; it is the only dispersion number on this parameter and must not be harvested as spread). ⚠️ SOURCED NEGATIVE, VERIFIED — no random effect, per the PPV sentence quoted on Q. ⚠️ AND IT IS POOLED ACROSS ROUTES: 'a common bioavailability did not worsen the model fit (dOBJ < 3)', so this is NOT a route-specific F. ⚠️ THE i.m. ARM IS n = 4, NOT n = 21 — the 21 is the whole multi-route cohort. Ananyev & Myers 2026, PMID 42213372 · PMC13275523, Table 1 [F]: i.m. arm = 4 adults with MDD, 45.6 y, 80% male, 81.8 kg. Same review states [F]: 'Intramuscular ketamine bioavailability is unclear, with reports ranging from 41.1 to 93.0%.' The 93% (Grant/Nimmo/Clements, Br J Anaesth 1981;53(8):805-810, retrieved [F]) rests on only 4 of 6 subjects, dose-corrected against a SEPARATE PRIOR i.v. occasion, per-subject 96.5/92.3/97.2/85.9, NO VARIANCE PRINTED. Hornik 2018's 41.1% is paediatric (median 3.3 y / 14 kg). See RES-010 §D3. ⚠️ THE n = 4 CLAIM IS UNVERIFIED, NOT REFUTED (RES-017 §6 C5). Abuhelwa itself reports NO per-route n anywhere — its cohort is 21 subjects / 61 treatment sessions and its Table 1 gives no route breakdown, and the 'four' in 'For the first four participants, saline was given in the control condition' refers to the CONTROL arm, not the i.m. arm. But Abuhelwa was never cited as the source for this figure: it is attributed to Ananyev & Myers 2026 Table 1, WHICH WAS NOT FETCHED. Record as unverified pending that fetch."
+        },
+        "ALAG1": {
+          "value": 0,
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "no lag term in the model"
+        }
+      },
+      "metabolite_arm": {
+        "note": "norketamine, 2-compartment, parameters are /fm. NOT required for v1 — see caveat.",
+        "CL_m": {
+          "value": 30.3,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": ""
+        },
+        "V1_m": {
+          "value": 73.6,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": ""
+        },
+        "Q_m": {
+          "value": 54.2,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": ""
+        },
+        "V2_m": {
+          "value": 339,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": ""
+        }
+      },
+      "covariates": {
+        "allometric": {
+          "CL_exponent": 0.75,
+          "V_exponent": 1.0,
+          "reference_weight_kg": 70,
+          "mark": "F"
+        },
+        "tested_not_significant": [
+          "CYP2B6 genotype",
+          "sex"
+        ]
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "Three fitted between-subject random effects on the parent arm (CL 18.5, V1 46.8, V2 42.7 %CV) and three SOURCED NEGATIVES (Q, KA, F). UNIT IS BSV AS EXACT-LOGNORMAL %CV, the source's own reported quantity — no transform is applied and none is needed. — ✅ THE THREE NEGATIVES ARE VERIFIED MODEL STRUCTURE, NOT TRANSCRIPTION LOSS. Results, verbatim: 'The population parameter variability (PPV) was only supported on the CL, V1, and V2 of ketamine and CL/fm and V1/fm of norketamine.' Five parameters, matching Table 2's five populated BSV cells exactly. BOV/IOV was explicitly EXCLUDED: 'Models of BOV on PK parameters did not improve the model fit.' Norketamine arm (not shipped): CL_m BSV 65.1, V1_m 46.6; Q_m and V2_m none; V1_nor shrinkage 16.3. ⚠️ 16.3 AND THE 16.2 BELOW MAY OR MAY NOT BE THE SAME CELL — RES-017 §4.14 lists both and does not reconcile them. Recorded as two figures rather than silently merged; settling it needs Abuhelwa Table 2 re-read. — ⚠️ A PUBLISHED INCONSISTENCY, REPORTED AS PRINTED AND NOT FIXED: shrinkage 16.2 is printed against Q norketamine — A PARAMETER WITH NO BSV — while CL_nor's shrinkage cell is blank despite having BSV 65.1. Confirmed against raw HTML, so it is the journal's typesetting and not a scrape artefact. The likeliest reading is that 16.2 belongs to CL_nor, but IT WAS NOT REASSIGNED. Do not silently repair it. — ⚠️ THE AUTHORS' OWN CAVEAT ON THESE FIGURES, verbatim: 'our study population was homogenous for age but with a small number of subjects which may not be representative of the between-subject variability across the wider population.' Cohort is n = 21 adults with treatment-refractory depression, 0.1-0.5 mg/kg single doses. ⚠️ Spread across the three is 18.5 to 46.8 %CV, a 2.5x range; NONE of them draws the envelope on its own — RULED D45: all three compose, propagated per timepoint and floored at x2 (D45a/D45e); see the section '`envelope: sourced` is computed, not read'."
+      }
+    },
+    {
+      "substance": "heroin",
+      "substance_key": "heroin",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "insufflated",
+      "model_family": "first-order compartmental",
+      "compartments": 4,
+      "absorption": "first-order, NO lag term",
+      "provenance_tier": "page-fetched popPK",
+      "constraints": [],
+      "dose_basis": "⚠️ MOLAR, NOT MASS — compartment amounts are nmol, volumes are L, every concentration is nmol/L. This row CANNOT be simulated in mg. See the units caveat.",
+      "dose_salt_basis": {
+        "value": "free base, 369.4 g/mol",
+        "mark": "F/CONTESTED — see caveat",
+        "note": "⚠️ CONTESTED IN THE TABLE, not in a footnote. The 369.4 g/mol the model converts with is the FREE BASE [F], but the study medication is diamorphine HYDROCHLORIDE (423.9 g/mol) [F, Table 1] and the source never states whether its mg doses were salt-basis or base-basis. The two readings differ by 1.15x [D] = 423.9/369.4, applied to every dose entering this row — a 15% move in curve height. NOT resolvable from the text. Owner call for #12; same class as methamphetamine's F-denominator question, which D25 had to rule."
+      },
+      "source": {
+        "citation": "Cai L, Zhai J, Ji B, Han F, Niu T, Wang L, Wang J. CPT Pharmacometrics Syst Pharmacol 2025;14(3):435-447",
+        "ids": "PMID 39949065 · PMCID PMC11919270 · doi 10.1002/psp4.13186",
+        "location": "Table 2, 'Population pharmacokinetic parameter estimates' — Fisher-information-matrix (stochastic approximation) Estimation and BSV columns; bootstrap 95% CIs from the same table",
+        "cohort": "adult male heroin users. Cone 1993 intranasal 6 & 12 mg (n = 6) + Skopp 1997 i.m. 6 mg (n = 6), 385 pooled concentrations of DIAM, 6-MAM and morphine. Monolix/Mlxtran, user-defined ODE. ZERO FEMALE SUBJECTS — the paper names this as its first limitation."
+      },
+      "reference_weight": {
+        "value": 70,
+        "unit": "kg",
+        "mark": "F",
+        "note": "every parameter below is printed 'per 70 kg' in the table header — stated, not implied. Contrast GHB."
+      },
+      "parameters": {
+        "Ka": {
+          "value": 3.04,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.609,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "common to i.n. and i.m. — separate route estimates differed only minorly and a common Ka improved the fit; RSE 12.9%; BSV omega 0.609 = 67.0 %CV [D]; bootstrap 3.001, 95% CI 2.44-3.64. Absorption t-half = ln2/Ka = 13.68 min [D], against the paper's own stated 13.6 min [F]"
+        },
+        "Tlag": {
+          "value": 0,
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "zero- and first-order kinetics with and without lag, and transit models, were all tested — 'the straightforward first-order absorption model without lag time displayed the best performance'"
+        },
+        "F": {
+          "value": 0.519,
+          "mark": "F/RELATIVE — NOT an absolute bioavailability",
+          "iiv": {
+            "value": 0.568,
+            "unit": "logit-omega",
+            "mark": "F"
+          },
+          "note": "⚠️ LOGIT SCALE — NO %CV CONVERSION IS VALID FOR THIS TOKEN. ⚠️ RELATIVE to the i.m. arm, which the model FIXED at 100% — there is no IV arm anywhere in this paper, so this is NOT an absolute bioavailability. RSE 13.6%; bootstrap 95% CI 0.40-0.74. Logit-normal random effect, BSV 0.568 on the LOGIT scale — see the iiv caveat. Invisible in a numberless render (RES-014 §0a); does not gate the row."
+        },
+        "V1": {
+          "value": 8.21,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": 0.478,
+            "unit": "omega",
+            "mark": "F",
+            "corr": {
+              "pair": [
+                "V1",
+                "Ka"
+              ],
+              "value": 0.854,
+              "mark": "F"
+            }
+          },
+          "note": "DIAM central. RSE 28.9%; BSV omega 0.478 = 50.7 %CV [D]; bootstrap 95% CI 6.32-13.11. ⚠️ corr(V1, Ka) = 0.854, RECORDED ONCE HERE: Ka carries no corr: map, and that is not an absence of correlation. BINDING under D45d. ⚠️ V1 and Ka have OPPOSITE-SIGN peak sensitivities, so the cross-term sign(rho x s_V1 x s_Ka) is NEGATIVE at the peak and ignoring this correlation OVERSTATES the width there — 'ignoring correlations is conservative' is FALSE on this row. ⚠️ V2's shared omega is NOT a correlation entry: V1 and V2 are ONE eta drawn once, never two."
+        },
+        "V2": {
+          "value": 8.21,
+          "unit": "L",
+          "mark": "F/CONSTRAINED — fixed to V1, not independently fitted",
+          "iiv": {
+            "value": 0.478,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "SHARED WITH V1, not independently fitted. 6-MAM central. NOT an independent estimate — the model CONSTRAINS V2 = V1 because metabolite volumes are unidentifiable; including only V3 as a free volume achieved the minimum BIC. Same omega as V1."
+        },
+        "V3": {
+          "value": 32.5,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": 0.279,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "morphine central — the one metabolite volume estimated freely, because morphine is separately identifiable. RSE 13.5%; BSV omega 0.279 = 28.5 %CV [D]; bootstrap 95% CI 21.41-48.59"
+        },
+        "K12": {
+          "value": 103,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.4,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "DIAM -> 6-MAM, unidirectional. RSE 23.5%; BSV omega 0.400 = 41.7 %CV [D]; bootstrap 95% CI 70.92-136.37. DIAM has NO other elimination path, so t-half(DIAM) = ln2/K12 = 0.404 min [D], against the paper's stated deacetylation t-half of 0.4 min [F]"
+        },
+        "K23": {
+          "value": 106,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.295,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "6-MAM -> morphine, unidirectional. RSE 23.3%; BSV omega 0.295 = 30.2 %CV [D]; bootstrap 95% CI 73.81-138.28. t-half(6-MAM) = 0.392 min [D]"
+        },
+        "K3p": {
+          "value": 24.2,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.125,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "⚠️ SEE THE RSE-80% TRAP BELOW BEFORE USING THIS TOKEN. morphine central -> peripheral. RSE 14.1%; BSV omega 0.125 = 12.5 %CV [D]; bootstrap 95% CI 16.62-43.57. ⚠️ THIS OMEGA IS BARELY ESTIMATED — its own RSE is 80.0%, by far the worst in the table (next worst 36.7%). The 12.5 %CV is the least trustworthy number in this block; do not present it as a tight variability."
+        },
+        "Kp3": {
+          "value": 2.69,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": 0.385,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "morphine peripheral -> central. RSE 14.3%; BSV omega 0.385 = 40.0 %CV [D]; bootstrap 95% CI 1.91-3.84"
+        },
+        "CL": {
+          "value": 132,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": 0.297,
+            "unit": "omega",
+            "mark": "F"
+          },
+          "note": "MORPHINE clearance — the ONLY true elimination in the model; DIAM and 6-MAM leave solely by conversion. RSE 19.0%; BSV omega 0.297 = 30.4 %CV [D]; bootstrap 95% CI 97.05-189.06"
+        }
+      },
+      "derived": {
+        "V3p": {
+          "value": 292.4,
+          "unit": "L",
+          "mark": "D",
+          "note": "= V3 x (K3p/Kp3) = 32.5 x 24.2/2.69 — morphine peripheral volume, not printed in the source"
+        },
+        "Vss_morphine": {
+          "value": 324.9,
+          "unit": "L",
+          "mark": "D",
+          "note": "= V3 + V3p"
+        },
+        "k10_morphine": {
+          "value": 4.0615,
+          "unit": "h^-1",
+          "mark": "D",
+          "note": "= CL/V3 = 132/32.5"
+        },
+        "t_half_terminal_morphine": {
+          "value": 1.94,
+          "unit": "h",
+          "mark": "D",
+          "note": "two-compartment eigenvalue solve on {k10 4.0615, K3p 24.2, Kp3 2.69}: sum 30.9515, product 10.9254, disc 914.294, lambda_z = 0.3571 h^-1, ln2/lambda_z = 1.94 h. SANITY ANCHOR — this lands on morphine's independently known ~2 h terminal half-life, so the micro-constants are transcribed the right way round."
+        }
+      },
+      "iiv": {
+        "state": "sourced-measured",
+        "envelope": "sourced",
+        "mark": "F",
+        "note": "⚠️ THE ENVELOPE RULE IS SETTLED (D45/D45a-f); THIS ROW IS STILL NOT DRAWABLE, FOR UNRELATED REASONS. Width comes from propagating all eight lognormal omegas plus the logit-scale F, per timepoint, floored at x2. What blocks the row is (1) Cai's allometric exponent VALUES, which live in Supplementary S2 and were never retrieved — so the covariate-adjusted TYPICAL curve is not computable and there is nothing to draw a band around; and (2) the unresolved 1.15x salt-vs-base dose basis. — PROPAGATION NOTES FOR WHEN IT UNBLOCKS: F is logit-omega — use the logit link, NEVER a %CV; K3p's own RSE is 80% but it is INCLUDED UNCONDITIONALLY, since dropping a variance term can only narrow; V2's omega is SHARED WITH V1 (one eta); V3p / Vss_morphine / k10_morphine / t_half_terminal_morphine INHERIT and are never perturbed; corr(V1,Ka) = 0.854 is published and MUST be used. — ⚠️ THE OMEGAS ARE AN UPPER BOUND (unconverged between-occasion variance absorbed), which is a DIRECTIONAL finding — it goes in the row's uncertainty line, NEVER into the width, and copy must not call this band measured between-person spread. ⚠️ THIS ROW RUNS IN MOLES across four compartments; ITS BAND IS IN nmol/L. — Cai Table 2 publishes a BSV column separate from RSE — a fitted population omega on every structural parameter, log-normally distributed, plus corr(V1,Ka) = 0.854. The %CV figures on each parameter above are [D] = sqrt(exp(omega^2)-1). ⚠️ THREE TRAPS. (1) RSE is precision on the fixed effect, NOT variability — the same confusion this file bars at row 2. (2) F's BSV 0.568 is on a LOGIT scale, not log-normal; the sqrt(exp(w^2)-1) conversion does NOT apply to it and no %CV is quoted for F here. (3) BSV was fitted with each treatment SESSION treated as one 'modeled subject' — between-occasion variability could not be estimated separately, so these omegas absorb within-person occasion-to-occasion spread and are an UPPER bound on true between-person variability. Ka 67.0% and V1 50.7% are large and the authors say so, attributing them to sparse early sampling. Under D40 this row draws a SOURCED envelope, not the x2 default."
+      },
+      "covariates": {
+        "allometric": {
+          "basis": "theory-based, body weight, exponents FIXED not estimated",
+          "mark": "F",
+          "note": "estimating the exponents worsened precision and was rejected. ⚠️ The exponent VALUES live in Supplementary Material S2, which was NOT retrieved — read S2 before implementing scaling, or default to plain theory-based allometry (0.75 on CL/Q, 1.0 on V) and mark it [D]."
+        },
+        "maturation_on_morphine_CL": {
+          "mark": "F",
+          "note": "empiric sigmoid age model — PAEDIATRIC ONLY. It is the mechanism by which an ADULT fit was projected onto children. DO NOT APPLY IT to an adult user; CL 132 L/h is already the adult typical value."
+        },
+        "tested_not_significant": [
+          "dose",
+          "administration route",
+          "all other covariates in stepwise selection"
+        ]
+      },
+      "residual": {
+        "model": "proportional",
+        "RUV1_DIAM": 0.43,
+        "RUV2_6MAM": 0.215,
+        "RUV3_morphine": 0.236,
+        "mark": "F"
+      }
+    },
+    {
+      "substance": "psilocin",
+      "substance_key": "psilocin",
+      "formulation": "IR",
+      "dose_basis_axis": "administered",
+      "route": "oral",
+      "model_family": "first-order compartmental",
+      "compartments": 1,
+      "absorption": "first-order, with lag",
+      "provenance_tier": "page-fetched compartmental fit",
+      "dose_basis": "mg psilocybin — see the conversion caveat",
+      "source": {
+        "citation": "Holze F, Becker AM, Kolaczynska KE, Duthaler U, Liechti ME. Clin Pharmacol Ther 2023;113(4):822-831",
+        "ids": "PMID 36507738 · doi 10.1002/cpt.2821 · first published online 12 Dec 2022 · NCT03912974, NCT03604744",
+        "location": "Table 1, 'PK parameters … based on compartmental modeling' — 25 mg row, geometric mean (95% CI), n = 22",
+        "cohort": "healthy ADULTS, two pooled phase-I trials: n = 23 (12 M / 11 F, 34 ± 10 y, 70 ± 14 kg) and n = 28 (14 M / 14 F, 35 ± 9.4 y, 72 ± 12 kg). SYNTHETIC psilocybin, 99.7% HPLC purity. Oral gelatin capsules, fed (standardised breakfast ~30 min prior). Phoenix WinNonlin 8.3, per-subject compartmental fits."
+      },
+      "dose_group": {
+        "value": "25 mg psilocybin",
+        "mark": "F/CONTESTED — which of three published columns ships",
+        "note": "⚠️ CONTESTED IN THE TABLE, not in a footnote. Holze Table 1 publishes THREE complete per-dose columns (15 / 25 / 30 mg) and this row takes the 25 mg one, because it is the top of PsychonautWiki's common band (10-25 mg psilocybin) and averaging across columns would be the cross-arm mixing this file bars everywhere else. But 25 mg is ALSO the column with the confounded terminal slope — see the lambda mark. The 30 mg column is the sampling-robust alternative and would change the drawn decay. Choosing the column is an owner call for #12; both candidates are named so the choice is visible here rather than only in prose."
+      },
+      "parameters": {
+        "K01": {
+          "value": 0.77,
+          "unit": "h^-1",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "first-order absorption; 95% CI 0.58-1.0; individual range 0.33-4.4"
+        },
+        "lambda": {
+          "value": 0.48,
+          "unit": "h^-1",
+          "mark": "F/CONTESTED — sampling-window artefact, see caveat",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "first-order elimination; 95% CI 0.41-0.56; individual range 0.16-0.74. ⚠️ THE MOST CONFOUNDED VALUE IN THIS BLOCK. Across the three dose columns lambda is 0.38 / 0.48 / 0.39 h^-1 — this one is the outlier, and it is an artefact of the sampling window (25 mg came from the trial sampled to 7 h; 15 and 30 mg from the trial sampled to 24 h), NOT a dose effect. The paper's own dose-proportionality result says there is no real dose effect to capture. This value sets the decay the row draws. See caveats."
+        },
+        "Tlag": {
+          "value": 0.28,
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "95% CI 0.19-0.40; individual range 0.03-0.73. Fitted to account for the gelatin capsule."
+        },
+        "Vz_F": {
+          "value": 413,
+          "unit": "L",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "95% CI 348-489; individual range 241-1319. NOT a free parameter — see structural note"
+        },
+        "CL_F": {
+          "value": 199,
+          "unit": "L/h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "95% CI 175-225; individual range 119-335"
+        },
+        "t_half": {
+          "value": 1.4,
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "compartmental; 95% CI 1.2-1.7. The NONCOMPARTMENTAL t-half from the same paper is 1.8 h — do not interchange them"
+        },
+        "tmax": {
+          "value": 1.9,
+          "unit": "h",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "95% CI 1.7-2.2"
+        },
+        "Cmax": {
+          "value": 17,
+          "unit": "ng/mL",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "95% CI 16-19, at 25 mg psilocybin nominal"
+        },
+        "AUC_inf": {
+          "value": 83,
+          "unit": "ng*h/mL",
+          "mark": "F",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "95% CI 74-94"
+        },
+        "F": {
+          "value": "not estimable",
+          "mark": "-",
+          "iiv": {
+            "value": "not-estimable",
+            "unit": "none",
+            "mark": "-"
+          },
+          "note": "⚠️ AN EXPLICIT SENTINEL, NOT A NULL — see 'value: null is a hazard' under Provenance marks: a null reads as a MEASUREMENT OF ZERO to anything mechanical, and F = 0 means the dose never reaches systemic circulation, i.e. a flat curve. That is the most dangerous possible misread of this field. 'not estimable' says the study could not measure it: no IV arm in either trial, so every volume and clearance here is /F. Hasler 1997 gives 52.7 +/- 20% (n = 3) from a DIFFERENT cohort — DO NOT GRAFT. Invisible in a numberless render (RES-015 §0a); does not gate the row. ⚠️ Rows 1, 6 and 10 still carry `value: null` on the same not-estimable meaning and owe this backfill — see the note under Provenance marks."
+        }
+      },
+      "iiv": {
+        "state": "sourced-not-as-parameter-iiv",
+        "envelope": "0.5x-2.0x",
+        "mark": "-",
+        "note": "⚠️ NOT a null and NOT 'not-investigated' — the distinction is load-bearing. Holze fitted PER SUBJECT rather than as a population model, so no fitted omega exists on any parameter. Between-subject spread WAS measured and reported, in two forms, both [F]: Cmax %CV = 23% / 20% / 27% at 15 / 25 / 30 mg (the paper calls this 'overall moderate variance'), and Table 1 prints an individual min-max beside every geometric mean (25 mg: K01 0.33-4.4, lambda 0.16-0.74, Tlag 0.03-0.73, Vz/F 241-1319, CL/F 119-335). NEITHER IS AN OMEGA. D40 bars the 95% CI as an envelope source by name; a min-max is an observed extremum in n = 22, not a distributional parameter; and a %CV on Cmax is variability in a model OUTPUT, not in the parameters the engine perturbs. So the envelope takes D40's x2 default and its derivation is ASSUMED. ➡️ Promoting the Cmax %CV to a sourced envelope would NARROW this row to roughly 0.6x-1.6x — narrower than the default, on a drug whose own CL/F range spans 2.8x. That is confidence in the dangerous direction and is exactly what D40 rejected. If the owner wants it anyway that is a RULING, not evidence. Recorded for #59's IIV collection."
+      },
+      "covariates": {
+        "tested_not_significant": [
+          "body weight",
+          "BMI",
+          "GFR",
+          "age"
+        ],
+        "note": "[F] 'Neither plasma concentrations (Cmax or AUC values) nor subjective effects (Emax values) correlated significantly with body weight, BMI, GFR, or age.' The authors conclude body-weight-adjusted dosing is very likely unnecessary. ⚠️ NO ALLOMETRIC SCALING ON THIS ROW — an engine that defaults to weight-scaling every row will be wrong here, and wrong against an explicit negative result rather than against silence."
+      }
+    }
+  ]
+}
